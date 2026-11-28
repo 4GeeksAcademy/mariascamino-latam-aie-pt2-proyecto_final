@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Query as QueryParam
+from fastapi.responses import JSONResponse
 from tinydb import Query
 from tinydb.table import Document
 
@@ -15,6 +16,7 @@ from models import (
     SupplierCreate,
     SupplierResponse,
 )
+from tasks.supplier_tasks import generate_supplier_report
 
 router = APIRouter(prefix="/suppliers", tags=["suppliers"])
 
@@ -89,3 +91,33 @@ def delete_supplier(supplier_id: int) -> dict:
     _get_or_404(supplier_id)
     suppliers_table.remove(doc_ids=[supplier_id])
     return {"detail": "Proveedor eliminado", "id": supplier_id}
+
+
+@router.post("/report", status_code=202)
+def request_supplier_report(
+    country: Optional[Country] = QueryParam(None, description="Filter by country"),
+    category: Optional[Category] = QueryParam(None, description="Filter by category"),
+) -> JSONResponse:
+    """
+    Enqueue a supplier analytics report generation task.
+
+    Returns 202 Accepted immediately with a task_id.
+    The report is generated asynchronously by a Celery worker.
+    Poll GET /tasks/{task_id} to check status and retrieve the result.
+
+    This endpoint was previously a blocking synchronous operation.
+    Converting it to async allows the API to stay responsive while
+    the report (which simulates external rate validation) runs in the background.
+    """
+    task = generate_supplier_report.delay(
+        country=country.value if country else None,
+        category=category.value if category else None,
+    )
+    return JSONResponse(
+        status_code=202,
+        content={
+            "task_id": task.id,
+            "status": "pending",
+            "message": "Report generation enqueued. Poll GET /tasks/{task_id} for status.",
+        },
+    )

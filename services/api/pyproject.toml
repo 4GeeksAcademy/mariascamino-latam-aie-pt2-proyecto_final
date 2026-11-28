@@ -8,6 +8,10 @@ dependencies = [
     "uvicorn[standard]",
     "tinydb",
     "pydantic[email]",
+    "celery[redis]>=5.3",
+    "redis>=5.0",
+    "flower>=2.0",
+    "python-dotenv>=1.0",
 ]
 
 [project.scripts]
@@ -18,5 +22,5 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["main", "models", "database", "seed"]
-packages = ["routes"]
+py-modules = ["main", "models", "database", "seed", "celery_app"]
+packages = ["routes", "tasks"]

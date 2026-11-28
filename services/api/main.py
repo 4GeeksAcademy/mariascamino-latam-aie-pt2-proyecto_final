@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from routes.suppliers import router as suppliers_router
+from routes.tasks import router as tasks_router
 
 app = FastAPI(
     title="HealthCore Supplier Directory API",
@@ -23,6 +24,7 @@ app.add_middleware(
 )
 
 app.include_router(suppliers_router)
+app.include_router(tasks_router)
 
 
 @app.get("/")

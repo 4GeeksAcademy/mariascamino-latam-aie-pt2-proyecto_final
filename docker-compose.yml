@@ -1,0 +1,45 @@
+# docker-compose.yml — HealthCore development stack
+#
+# Services:
+#   redis   — Celery broker + result backend (port 6379)
+#   flower  — Celery task monitoring UI (port 5555)
+#
+# Start everything:
+#   docker compose up -d
+#
+# Start only Redis (API + worker run locally):
+#   docker compose up -d redis
+#
+# Stop:
+#   docker compose down
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: healthcore-redis
+    ports:
+      - "6379:6379"
+    command: >
+      redis-server
+      --maxmemory-policy noeviction
+      --save ""
+      --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  flower:
+    image: mher/flower:2.0
+    container_name: healthcore-flower
+    ports:
+      - "5555:5555"
+    environment:
+      - CELERY_BROKER_URL=${REDIS_URL:-redis://redis:6379/0}
+      - FLOWER_PORT=5555
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
