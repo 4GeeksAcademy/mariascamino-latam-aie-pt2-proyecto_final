@@ -10,9 +10,17 @@ function gitSha(): string {
   }
 }
 
+// The browser calls /api/* on the backoffice itself; the Next.js server forwards it to the
+// FastAPI container using the Docker service name (API_INTERNAL_URL, e.g. http://api:8000).
+// This way no connection URL uses localhost inside the Docker network.
+const API_INTERNAL_URL = process.env.API_INTERNAL_URL ?? "http://api:8000";
+
 const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || gitSha(),
+  },
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${API_INTERNAL_URL}/:path*` }];
   },
 };
 

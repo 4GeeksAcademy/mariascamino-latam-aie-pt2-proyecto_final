@@ -17,6 +17,8 @@ load_dotenv()
 # DB_PATH can be overridden (the test suite points it at a temporary file so
 # tests never touch the real db.json).
 DB_PATH = Path(os.getenv("DB_PATH") or Path(__file__).parent / "db.json")
+# In Docker production the DB lives in a mounted volume (e.g. /data/db.json): make sure the folder exists.
+DB_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 try:
     db = TinyDB(DB_PATH)
