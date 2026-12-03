@@ -39,3 +39,7 @@ services/api/.pytest_cache/
 services/api/.coverage
 services/api/htmlcov/
 uis/backoffice/coverage/
+# Python / uv (sales forecasting)
+.venv/
+__pycache__/
+.pytest_cache/

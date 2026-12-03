@@ -1,0 +1,225 @@
+{
+  "model": "RandomForestRegressor sobre crecimiento interanual (horizonte 12 meses)",
+  "seed": 42,
+  "train_period": "2016-01 a 2023-12",
+  "train_rows_used": 67,
+  "warmup_rows_dropped": 29,
+  "test_period": "2024-01 a 2025-12",
+  "test_rows": 24,
+  "mean_monthly_revenue_test_usd": 3366658.4008333334,
+  "random_forest": {
+    "mse_usd2": 14145995483.471893,
+    "rmse_usd": 118936.93910418198,
+    "rmse_pct_of_mean_month": 3.5327890431278113,
+    "mae_usd": 95992.27172145444,
+    "mape_pct": 2.883425798677236,
+    "gini_normalized": 0.905936191277265,
+    "k2": {
+      "k2": 1.9479942115067814,
+      "p_value": 0.3775708273572835
+    },
+    "band_coverage_pct": 66.66666666666666,
+    "bias_usd": 35826.77676275689
+  },
+  "psi": {
+    "revenue_usd": 4.0676901362632805,
+    "yoy_ratio_target": 0.0820876985496843,
+    "avg_revenue_per_visit_usd": 0.4799866280235139,
+    "predictions_vs_actual_test": 0.31722187414752673
+  },
+  "baseline_seasonal_naive": {
+    "mse_usd2": 14810988613.981415,
+    "rmse_usd": 121700.4051512624,
+    "rmse_pct_of_mean_month": 3.6148723945719725,
+    "mae_usd": 97781.49906420296,
+    "mape_pct": 2.933116310787488,
+    "gini_normalized": 0.9138171296845184
+  },
+  "baseline_rf_on_revenue_level": {
+    "mse_usd2": 45127989777.94754,
+    "rmse_usd": 212433.49495300298,
+    "rmse_pct_of_mean_month": 6.309921282789495,
+    "mae_usd": 170586.27277068395,
+    "mape_pct": 4.865452647549545,
+    "gini_normalized": 0.8826416991536067
+  },
+  "feature_importance": {
+    "yoy_lag12": 0.3764,
+    "yoy_roll6_mean_lag12": 0.2962,
+    "visits_yoy_lag12": 0.098,
+    "arpv_yoy_lag12": 0.0779,
+    "yoy_roll6_std_lag12": 0.0687,
+    "month_cos": 0.0435,
+    "month_sin": 0.0394
+  },
+  "test_predictions": [
+    {
+      "month": "2024-01",
+      "actual": 3108829.67,
+      "pred": 3156897.38,
+      "band_low": 3005698.24,
+      "band_high": 3295216.68
+    },
+    {
+      "month": "2024-02",
+      "actual": 3170473.18,
+      "pred": 3360102.55,
+      "band_low": 3197676.95,
+      "band_high": 3508691.99
+    },
+    {
+      "month": "2024-03",
+      "actual": 3204653.31,
+      "pred": 3206186.66,
+      "band_low": 3050965.07,
+      "band_high": 3348185.76
+    },
+    {
+      "month": "2024-04",
+      "actual": 3347808.08,
+      "pred": 3324697.36,
+      "band_low": 3164264.31,
+      "band_high": 3471463.99
+    },
+    {
+      "month": "2024-05",
+      "actual": 3338151.0,
+      "pred": 3129542.2,
+      "band_low": 2980168.89,
+      "band_high": 3266191.2
+    },
+    {
+      "month": "2024-06",
+      "actual": 3299791.9,
+      "pred": 3107583.37,
+      "band_low": 2953125.89,
+      "band_high": 3248883.46
+    },
+    {
+      "month": "2024-07",
+      "actual": 2713062.65,
+      "pred": 2708584.93,
+      "band_low": 2578424.32,
+      "band_high": 2827657.87
+    },
+    {
+      "month": "2024-08",
+      "actual": 2729248.18,
+      "pred": 2677560.22,
+      "band_low": 2549781.84,
+      "band_high": 2794453.85
+    },
+    {
+      "month": "2024-09",
+      "actual": 3150015.84,
+      "pred": 3165837.29,
+      "band_low": 3011706.01,
+      "band_high": 3306838.97
+    },
+    {
+      "month": "2024-10",
+      "actual": 3709178.94,
+      "pred": 3810697.71,
+      "band_low": 3624997.88,
+      "band_high": 3980578.79
+    },
+    {
+      "month": "2024-11",
+      "actual": 3739439.66,
+      "pred": 3773550.36,
+      "band_low": 3593076.09,
+      "band_high": 3938651.0
+    },
+    {
+      "month": "2024-12",
+      "actual": 3819522.99,
+      "pred": 3759502.18,
+      "band_low": 3577224.95,
+      "band_high": 3926252.2
+    },
+    {
+      "month": "2025-01",
+      "actual": 3398772.2,
+      "pred": 3226436.35,
+      "band_low": 3071648.52,
+      "band_high": 3368038.64
+    },
+    {
+      "month": "2025-02",
+      "actual": 3263246.93,
+      "pred": 3367864.21,
+      "band_low": 3210007.17,
+      "band_high": 3512274.26
+    },
+    {
+      "month": "2025-03",
+      "actual": 3538343.09,
+      "pred": 3339543.87,
+      "band_low": 3179985.02,
+      "band_high": 3485510.78
+    },
+    {
+      "month": "2025-04",
+      "actual": 3394184.59,
+      "pred": 3486271.05,
+      "band_low": 3319584.55,
+      "band_high": 3638758.43
+    },
+    {
+      "month": "2025-05",
+      "actual": 3230248.21,
+      "pred": 3364849.07,
+      "band_low": 3198643.39,
+      "band_high": 3516896.58
+    },
+    {
+      "month": "2025-06",
+      "actual": 3380886.35,
+      "pred": 3357791.87,
+      "band_low": 3193496.09,
+      "band_high": 3508092.19
+    },
+    {
+      "month": "2025-07",
+      "actual": 2942405.56,
+      "pred": 2781246.03,
+      "band_low": 2646163.34,
+      "band_high": 2904821.75
+    },
+    {
+      "month": "2025-08",
+      "actual": 2958085.95,
+      "pred": 2802422.17,
+      "band_low": 2666533.61,
+      "band_high": 2926735.12
+    },
+    {
+      "month": "2025-09",
+      "actual": 3412044.07,
+      "pred": 3262017.29,
+      "band_low": 3105178.81,
+      "band_high": 3405495.54
+    },
+    {
+      "month": "2025-10",
+      "actual": 3926659.93,
+      "pred": 3922217.26,
+      "band_low": 3737538.2,
+      "band_high": 4091164.51
+    },
+    {
+      "month": "2025-11",
+      "actual": 4037366.51,
+      "pred": 3891510.73,
+      "band_low": 3705325.0,
+      "band_high": 4061836.31
+    },
+    {
+      "month": "2025-12",
+      "actual": 3987382.83,
+      "pred": 3957046.88,
+      "band_low": 3766873.82,
+      "band_high": 4131020.13
+    }
+  ]
+}
