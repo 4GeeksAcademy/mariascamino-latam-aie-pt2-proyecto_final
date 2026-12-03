@@ -1,4 +1,5 @@
 import os
+import uuid
 from datetime import datetime, timedelta, timezone
 
 from dotenv import load_dotenv
@@ -29,12 +30,27 @@ def hash_password(plain_password: str) -> str:
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return bcrypt.verify(plain_password, hashed_password)
+    try:
+        return bcrypt.verify(plain_password, hashed_password)
+    except (ValueError, TypeError):
+        # Hash guardado con formato inválido: tratamos la verificación como
+        # fallida (login rechazado) en vez de romper la petición con un 500.
+        return False
 
 
 def create_access_token(user_id: int) -> str:
-    expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
-    payload = {"sub": str(user_id), "exp": int(expire.timestamp())}
+    issued_at = datetime.now(timezone.utc)
+    expire = issued_at + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
+    # `sid` (telemetry prerequisite P7): one random UUID per login. It is the
+    # `sessionId` of every telemetry event of that session; the backoffice
+    # reads it from the token (it is not a secret). `iat` lets it compute
+    # session_age_minutes when the session expires.
+    payload = {
+        "sub": str(user_id),
+        "exp": int(expire.timestamp()),
+        "iat": int(issued_at.timestamp()),
+        "sid": str(uuid.uuid4()),
+    }
     return jwt.encode(payload, SECRET_KEY, algorithm=ALGORITHM)
 
 
@@ -65,4 +81,15 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> dict:
         )
     user = dict(user_doc)
     user["id"] = user_doc.doc_id
+    user["uuid"] = ensure_user_uuid(user_doc)
     return user
+
+
+def ensure_user_uuid(user_doc) -> str:
+    """Return the user's UUID from TinyDB. Users created before the inventory
+    milestone don't have one yet, so it is generated once and saved."""
+    if not user_doc.get("uuid"):
+        new_uuid = str(uuid.uuid4())
+        users_table.update({"uuid": new_uuid}, doc_ids=[user_doc.doc_id])
+        return new_uuid
+    return user_doc["uuid"]
