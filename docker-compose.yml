@@ -3,6 +3,8 @@
 #   website    -> http://localhost:3000
 #   backoffice -> http://localhost:3001
 #   API        -> http://localhost:8000/docs
+#   Redis      -> localhost:6379 (Celery broker + result backend, #DEV-55)
+#   Flower     -> http://localhost:5555 (Celery task monitoring)
 #
 # Every value comes from the root .env file (copy .env.example). If .env is missing,
 # the defaults after ":-" are used, so a fresh clone still starts with no extra steps.
@@ -52,11 +54,50 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:3001}
       UVICORN_RELOAD: ${UVICORN_RELOAD:-true}
       WATCHFILES_FORCE_POLLING: ${WATCHFILES_FORCE_POLLING:-true}
+      # Celery broker/backend reached by service name inside the Docker network.
+      REDIS_URL: ${REDIS_URL_DOCKER:-redis://redis:6379/0}
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
       # Bind mount: uvicorn --reload picks up changes to the API code.
       - ./services/api:/app
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - healthcore-net
+
+  redis:
+    image: redis:7-alpine
+    container_name: healthcore-redis
+    ports:
+      - "6379:6379"
+    command: >
+      redis-server
+      --maxmemory-policy noeviction
+      --save ""
+      --appendonly no
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - healthcore-net
+
+  flower:
+    image: mher/flower:2.0
+    container_name: healthcore-flower
+    ports:
+      - "5555:5555"
+    environment:
+      - CELERY_BROKER_URL=${REDIS_URL_DOCKER:-redis://redis:6379/0}
+      - FLOWER_PORT=5555
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
     networks:
       - healthcore-net
 

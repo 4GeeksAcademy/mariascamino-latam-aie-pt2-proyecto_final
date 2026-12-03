@@ -41,6 +41,7 @@ profiles_table = db.table("profiles")
 password_reset_tokens_table = db.table("password_reset_tokens")
 incidents_table = db.table("incidents")
 incident_seed_sources_table = db.table("incident_seed_sources")
+dlq_table = db.table("dead_letter_queue")  # failed Celery tasks after max_retries
 
 
 def find_user_by_email(email: str):

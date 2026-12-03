@@ -17,6 +17,9 @@ dependencies = [
     "psycopg2-binary>=2.9.13",
     "jsonschema>=4.26.0",
     "pandas>=3.1.1",
+    "celery[redis]>=5.3",
+    "redis>=5.0",
+    "flower>=2.0",
 ]
 
 [project.scripts]
@@ -28,8 +31,8 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["main", "models", "schemas", "database", "seed", "seed_inventory", "security", "auth_models", "password_reset", "email_service", "telemetry_config", "telemetry_schemas", "telemetry_store", "clinics"]
-packages = ["routes", "routers"]
+py-modules = ["main", "models", "schemas", "database", "seed", "seed_inventory", "security", "auth_models", "password_reset", "email_service", "telemetry_config", "telemetry_schemas", "telemetry_store", "clinics", "celery_app"]
+packages = ["routes", "routers", "tasks"]
 
 [dependency-groups]
 dev = [
