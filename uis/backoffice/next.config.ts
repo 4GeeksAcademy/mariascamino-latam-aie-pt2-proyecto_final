@@ -1,4 +1,5 @@
 import { execSync } from "node:child_process";
+import path from "node:path";
 import type { NextConfig } from "next";
 
 /** Short SHA of the commit being built: telemetry `appVersion` / `app_release`. */
@@ -16,6 +17,10 @@ function gitSha(): string {
 const API_INTERNAL_URL = process.env.API_INTERNAL_URL ?? "http://api:8000";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    // Monorepo root, so the /analytics page can import the Hito 2 business logic in ../../src.
+    root: path.resolve(__dirname, "../.."),
+  },
   env: {
     NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION || gitSha(),
   },
