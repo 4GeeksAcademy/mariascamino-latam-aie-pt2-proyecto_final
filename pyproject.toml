@@ -1,0 +1,23 @@
+[project]
+name = "healthcore-data"
+version = "0.1.0"
+description = "Pipelines de datos y modelos de ML de HealthCore (sales forecasting)"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "scipy>=1.11",
+    "statsmodels>=0.14",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests/pipelines"]
