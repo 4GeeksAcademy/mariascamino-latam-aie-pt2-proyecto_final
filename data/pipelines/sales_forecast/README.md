@@ -13,7 +13,8 @@ Desde la raíz del monorepo:
 ```bash
 uv sync                                       # instala dependencias (pyproject.toml + uv.lock)
 uv run python scripts/train_sales_model.py   # entrena, evalúa y genera gráficos
-uv run pytest                                 # tests de split y causalidad de features
+uv run python scripts/evaluate_sales_model.py # validación cruzada temporal y curva de aprendizaje
+uv run pytest                                 # tests de split, causalidad de features y CV temporal
 ```
 
 | Archivo | Qué es |
@@ -25,7 +26,10 @@ uv run pytest                                 # tests de split y causalidad de f
 | `data/pipelines/sales_forecast/metrics.py` | MSE, PSI, Gini normalizado, K2 Score |
 | `scripts/train_sales_model.py` | Script de entrenamiento y evaluación |
 | `data/eval/sales_forecast/` | `forecast_vs_actual.png`, `decomposition.png`, `metrics.json` |
-| `tests/pipelines/` | `test_sales_split.py`, `test_sales_features.py` |
+| `tests/pipelines/` | `test_sales_split.py`, `test_sales_features.py`, `test_time_series_cv.py` |
+| `data/pipelines/sales_forecast/evaluation.py` | Validación cruzada temporal, curva de aprendizaje y curva de complejidad |
+| `scripts/evaluate_sales_model.py` | Evaluación técnica (solo con los años de entrenamiento) |
+| `data/eval/evaluation_report.md` | **Reporte de evaluación: diagnóstico de ajuste y acción correctiva** |
 
 ---
 
