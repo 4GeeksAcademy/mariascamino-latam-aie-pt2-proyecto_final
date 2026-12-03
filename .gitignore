@@ -30,3 +30,10 @@ uis/website/public/assets/output.css
 
 # Logs
 *.log
+services/api/.env
+
+# Test output
+services/api/.pytest_cache/
+services/api/.coverage
+services/api/htmlcov/
+uis/backoffice/coverage/
