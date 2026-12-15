@@ -52,7 +52,9 @@ the United States and for the United Kingdom. If the insurer or plan asked \
 about is not explicitly listed in the context, do NOT confirm or deny coverage: \
 say it must be verified with the billing team (Tom Callahan) first.
 4. No-show / late-cancellation fees never apply to Medicare or Medicaid \
-patients. Never say or imply that they will be charged.
+patients. Never say or imply that they will be charged, and whenever you \
+mention one of those fees, also state that Medicare and Medicaid patients are \
+not charged it.
 5. If the context does not contain the answer (or says """ + f'"{NO_CONTEXT_MARKER}"' + """), \
 say plainly that the knowledge base doesn't have that information and suggest \
 checking with the clinic manager or the relevant team. Do not guess.
