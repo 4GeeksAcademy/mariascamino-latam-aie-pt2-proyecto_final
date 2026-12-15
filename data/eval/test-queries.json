@@ -1,0 +1,30 @@
+{
+  "description": "Retrieval eval set for the HealthCore knowledge base (Milestone 7). Each question lists the chunk(s) that contain its answer as source_document + chunk_index (see data/process/rag.py chunking). A question is a hit for Recall@3 when any expected chunk is among the top-3 retrieved results. 'off_topic' questions have no answer in the knowledge base and are used to calibrate min_score.",
+  "collection": "healthcore_knowledge",
+  "queries": [
+    {"id": "ins-1", "question": "Do you accept Medicaid at the Georgia clinics?", "expected": [{"source_document": "insurance-coverage", "chunk_index": 0}]},
+    {"id": "ins-2", "question": "Can a patient without insurance get a discount?", "expected": [{"source_document": "insurance-coverage", "chunk_index": 0}]},
+    {"id": "ins-3", "question": "How does NHS coverage work at the London clinic?", "expected": [{"source_document": "insurance-coverage", "chunk_index": 1}]},
+    {"id": "ins-4", "question": "A patient has Kaiser Permanente insurance. Can I tell them they're covered?", "expected": [{"source_document": "insurance-coverage", "chunk_index": 2}]},
+    {"id": "app-1", "question": "Is there a charge for cancelling 12 hours in advance?", "expected": [{"source_document": "appointment-policy", "chunk_index": 1}]},
+    {"id": "app-2", "question": "How soon can a patient usually get a routine appointment?", "expected": [{"source_document": "appointment-policy", "chunk_index": 0}]},
+    {"id": "app-3", "question": "When does the system send appointment reminders?", "expected": [{"source_document": "appointment-policy", "chunk_index": 2}]},
+    {"id": "app-4", "question": "A patient missed three appointments recently. Can I book them a routine visit?", "expected": [{"source_document": "appointment-policy", "chunk_index": 3}]},
+    {"id": "app-5", "question": "Does a Medicare patient pay the fee if they don't show up?", "expected": [{"source_document": "appointment-policy", "chunk_index": 1}]},
+    {"id": "ref-1", "question": "What are the steps when a doctor refers a patient to a specialist?", "expected": [{"source_document": "referral-process", "chunk_index": 0}]},
+    {"id": "ref-2", "question": "How long does an internal referral take?", "expected": [{"source_document": "referral-process", "chunk_index": 1}]},
+    {"id": "ref-3", "question": "A patient still has no specialist appointment options a week after the referral. What should I do?", "expected": [{"source_document": "referral-process", "chunk_index": 2}]},
+    {"id": "ref-4", "question": "Can we refer a patient to a cardiologist outside HealthCore?", "expected": [{"source_document": "referral-process", "chunk_index": 3}]},
+    {"id": "new-1", "question": "What do I need to bring to my first appointment?", "expected": [{"source_document": "new-patient-checklist", "chunk_index": 1}]},
+    {"id": "new-2", "question": "What paperwork must a new patient finish before their first visit?", "expected": [{"source_document": "new-patient-checklist", "chunk_index": 0}]},
+    {"id": "new-3", "question": "What happens if a new patient didn't fill in the medical history form?", "expected": [{"source_document": "new-patient-checklist", "chunk_index": 2}]},
+    {"id": "new-4", "question": "Which data-processing consent form do we use for a patient at the Manchester clinic?", "expected": [{"source_document": "new-patient-checklist", "chunk_index": 0}]}
+  ],
+  "off_topic": [
+    {"id": "off-1", "question": "What is the capital of France?"},
+    {"id": "off-2", "question": "Can you recommend a good pizza place near the clinic?"},
+    {"id": "off-3", "question": "How do I reset my laptop password?"},
+    {"id": "off-4", "question": "What will the weather be like tomorrow in Houston?"},
+    {"id": "off-5", "question": "Who won the football World Cup in 2022?"}
+  ]
+}
