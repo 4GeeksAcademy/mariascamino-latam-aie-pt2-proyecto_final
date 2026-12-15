@@ -88,7 +88,14 @@ def get_llm_client():
             "GEEKS_LLM_API_KEY is not set. Generate a key in 4Geeks "
             "(My Profile > Resources > LLM API Keys) and put it in .env."
         )
-    return OpenAI(api_key=api_key, base_url=LLM_BASE_URL)
+    # Bounded wait: a slow gateway call fails after LLM_TIMEOUT_SECONDS instead of
+    # hanging the request (an agent trace once showed a 62.7 s generation call).
+    return OpenAI(
+        api_key=api_key,
+        base_url=LLM_BASE_URL,
+        timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "30")),
+        max_retries=1,
+    )
 
 
 # --------------------------------------------------------------------------- #
