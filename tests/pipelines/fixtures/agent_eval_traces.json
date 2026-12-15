@@ -1,0 +1,1971 @@
+{
+  "embedding_model": "online/openrouter/perplexity/pplx-embed-v1-0.6b",
+  "generation_model": "online/openrouter/openai/gpt-6-luna",
+  "min_score": 0.3,
+  "tool_timeout_seconds": 4.0,
+  "traces": [
+    {
+      "case_id": "cancel_12h",
+      "run_id": "2052ca734f6246bf8b8de6b4e659e4e2",
+      "created_at": "2026-12-15T02:35:26.299+00:00",
+      "question": "Is there a charge for cancelling 12 hours in advance?",
+      "status": "answered",
+      "route": "receive_question > route_question > retrieve > generate_answer",
+      "sources_used": "knowledge_base",
+      "answer": "Cancelling 12 hours in advance is less than 24 hours, so the charge is **50 USD** for private-pay patients in the United States or **40 GBP** for private-pay patients in the UK. Medicare and Medicaid patients are not charged this fee.\n\nSource: Appointment and Cancellation Policy > Cancellation policy",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3037.0,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.0,
+          "output": {
+            "question": "Is there a charge for cancelling 12 hours in advance?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1078.0,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Cancellation fees are covered by stable policy.",
+              "use_knowledge_base": true,
+              "ticket": null,
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "retrieve",
+          "duration_ms": 295.4,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "appointment-policy",
+                "section": "Cancellation policy",
+                "chunk_index": 1,
+                "score": 0.6253
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "Automated reminders",
+                "chunk_index": 2,
+                "score": 0.375
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.3656
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "Booking appointments",
+                "chunk_index": 0,
+                "score": 0.3148
+              }
+            ],
+            "retrieved_count": 4
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 1658.9,
+          "output": {
+            "answer": "Cancelling 12 hours in advance is less than 24 hours, so the charge is **50 USD** for private-pay patients in the United States or **40 GBP** for private-pay patients in the UK. Medicare and Medicaid patients are not charged this fee.\n\nSource: Appointment and Cancellation Policy > Cancellation policy"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8302-d9df-6555-bfff-d58e82f3f937",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8302-d9e2-63b4-8000-72b3fcad3953",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8302-d9e4-651f-8001-12a3cfd3cf22",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8302-e42b-6a20-8002-0a12b1fb6934",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8302-e6fc-6633-8003-58e0d0f1dff2",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8302-f6cd-6130-8004-4bd7f61dbe8a",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "medicaid_georgia",
+      "run_id": "338ba4fa92fd4371960a03c764c2fbb2",
+      "created_at": "2026-12-15T02:35:29.389+00:00",
+      "question": "Do you accept Medicaid at our Georgia clinics?",
+      "status": "answered",
+      "route": "receive_question > route_question > retrieve > generate_answer",
+      "sources_used": "knowledge_base",
+      "answer": "No. Medicaid is not currently accepted at our Georgia clinics.\n\nSource: Accepted Insurance Coverage > United States (Texas, Florida, Georgia)",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3087.9,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.8,
+          "output": {
+            "question": "Do you accept Medicaid at our Georgia clinics?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1036.0,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Medicaid acceptance is an insurance coverage policy.",
+              "use_knowledge_base": true,
+              "ticket": null,
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "retrieve",
+          "duration_ms": 315.1,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "insurance-coverage",
+                "section": "United States (Texas, Florida, Georgia)",
+                "chunk_index": 0,
+                "score": 0.5554
+              }
+            ],
+            "retrieved_count": 1
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 1732.2,
+          "output": {
+            "answer": "No. Medicaid is not currently accepted at our Georgia clinics.\n\nSource: Accepted Insurance Coverage > United States (Texas, Florida, Georgia)"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8302-f6da-6cdb-bfff-be85cbe03a09",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8302-f6dd-6b9e-8000-e7e5ad82c733",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8302-f6e0-6a43-8001-958b21af6392",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8303-00c0-6f1b-8002-90912fffe46e",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-03c2-6162-8003-7adc6074b0d1",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-1445-6423-8004-8ce828c61d83",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "unlisted_insurer",
+      "run_id": "b19cdcb0f426416a8274c56e1dd6ba91",
+      "created_at": "2026-12-15T02:35:33.005+00:00",
+      "question": "A patient has Kaiser Permanente. Can I confirm they're covered?",
+      "status": "answered",
+      "route": "receive_question > route_question > retrieve > generate_answer",
+      "sources_used": "knowledge_base",
+      "answer": "- **United States:** I can’t confirm coverage for Kaiser Permanente from the available information. Please verify with the billing team (Tom Callahan) first.\n- **United Kingdom:** I can’t confirm coverage for Kaiser Permanente from the available information. Please verify with the billing team (Tom Callahan) first.\n\nSource: Accepted Insurance Coverage > No coordinator should confirm coverage for an insurer not…",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3613.2,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.0,
+          "output": {
+            "question": "A patient has Kaiser Permanente. Can I confirm they're covered?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1025.6,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Insurance coverage is addressed by stable policy information.",
+              "use_knowledge_base": true,
+              "ticket": null,
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "retrieve",
+          "duration_ms": 295.6,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "insurance-coverage",
+                "section": "No coordinator should confirm coverage for an insurer not…",
+                "chunk_index": 2,
+                "score": 0.4139
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Every new patient must complete the following before their first appointment",
+                "chunk_index": 0,
+                "score": 0.3531
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "A new patient who hasn't completed the medical history…",
+                "chunk_index": 2,
+                "score": 0.3007
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.3006
+              }
+            ],
+            "retrieved_count": 4
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 2287.3,
+          "output": {
+            "answer": "- **United States:** I can’t confirm coverage for Kaiser Permanente from the available information. Please verify with the billing team (Tom Callahan) first.\n- **United Kingdom:** I can’t confirm coverage for Kaiser Permanente from the available information. Please verify with the billing team (Tom Callahan) first.\n\nSource: Accepted Insurance Coverage > No coordinator should confirm coverage for an insurer not…"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-1455-67c2-bfff-ee378a7f4566",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-1457-6db0-8000-fce65dd6d7ee",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-145a-6b02-8001-fcd39a7aff07",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8303-1e22-6751-8002-e368b687563d",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-20f3-6274-8003-2ba8758cb18c",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-36c2-67fc-8004-1e576e09d5fa",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "first_appointment",
+      "run_id": "727437734cd84d7e8fcb6ffc36750ba3",
+      "created_at": "2026-12-15T02:35:36.968+00:00",
+      "question": "What does a new patient need to bring to their first appointment?",
+      "status": "answered",
+      "route": "receive_question > route_question > retrieve > generate_answer",
+      "sources_used": "knowledge_base",
+      "answer": "Please bring:\n- A valid ID document.\n- Your insurance card, if applicable.\n- A list of current medications, if warranted by the reason for your visit.\n\nBefore your first appointment, you also need to complete the medical history form, verify insurance coverage or confirm self-pay, and sign the informed consent form for your clinic’s country. If you haven’t completed the medical history form, you can still be seen, but your consultation time will be reduced.\n\nSource: New Patient Checklist > Documents the patient should bring on the day of the appointment; New Patient Checklist > Every new patient must complete the following before their first appointment; New Patient Checklist > A new patient who hasn't completed the medical history…",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3960.6,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.3,
+          "output": {
+            "question": "What does a new patient need to bring to their first appointment?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 957.1,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "New-patient checklist is a stable procedure in the knowledge base.",
+              "use_knowledge_base": true,
+              "ticket": null,
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "retrieve",
+          "duration_ms": 310.0,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Every new patient must complete the following before their first appointment",
+                "chunk_index": 0,
+                "score": 0.7452
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Documents the patient should bring on the day of the appointment",
+                "chunk_index": 1,
+                "score": 0.7081
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "A new patient who hasn't completed the medical history…",
+                "chunk_index": 2,
+                "score": 0.532
+              }
+            ],
+            "retrieved_count": 3
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 2689.5,
+          "output": {
+            "answer": "Please bring:\n- A valid ID document.\n- Your insurance card, if applicable.\n- A list of current medications, if warranted by the reason for your visit.\n\nBefore your first appointment, you also need to complete the medical history form, verify insurance coverage or confirm self-pay, and sign the informed consent form for your clinic’s country. If you haven’t completed the medical history form, you can still be seen, but your consultation time will be reduced.\n\nSource: New Patient Checklist > Documents the patient should bring on the day of the appointment; New Patient Checklist > Every new patient must complete the following before their first appointment; New Patient Checklist > A new patient who hasn't completed the medical history…"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-36cf-6ac4-bfff-e9cc362524dc",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-36d2-609b-8000-45f308b0b298",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-36d4-6590-8001-a3f49022b7ad",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8303-3ff3-6caa-8002-ac22e66d99c1",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-42e8-6c87-8003-9425692197ab",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-5c8d-620d-8004-a66c681bac9f",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "referral_escalation",
+      "run_id": "e1263d81e02d49ceb86695c839ce42fa",
+      "created_at": "2026-12-15T02:35:40.150+00:00",
+      "question": "A patient has had no specialist appointment options 6 business days after the referral. What do I do?",
+      "status": "answered",
+      "route": "receive_question > route_question > retrieve > generate_answer",
+      "sources_used": "knowledge_base",
+      "answer": "Since the patient hasn’t received appointment options within 5 business days, escalate the case directly to Marcus Reid, Director of Clinical Operations.\n\nSource: Internal Referral Process > If a patient hasn't received appointment options within 5…",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3179.0,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.5,
+          "output": {
+            "question": "A patient has had no specialist appointment options 6 business days after the referral. What do I do?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1370.5,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Ask about the internal referral process after no specialist appointment options.",
+              "use_knowledge_base": true,
+              "ticket": null,
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "retrieve",
+          "duration_ms": 361.0,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "referral-process",
+                "section": "If a patient hasn't received appointment options within 5…",
+                "chunk_index": 2,
+                "score": 0.6777
+              },
+              {
+                "source_document": "referral-process",
+                "section": "When a primary care physician refers a patient to a specialist within…",
+                "chunk_index": 0,
+                "score": 0.5229
+              },
+              {
+                "source_document": "referral-process",
+                "section": "Referrals to specialists outside the HealthCore network do not…",
+                "chunk_index": 3,
+                "score": 0.4924
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.4855
+              },
+              {
+                "source_document": "referral-process",
+                "section": "Target completed-referral time",
+                "chunk_index": 1,
+                "score": 0.4762
+              }
+            ],
+            "retrieved_count": 5
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 1443.3,
+          "output": {
+            "answer": "Since the patient hasn’t received appointment options within 5 business days, escalate the case directly to Marcus Reid, Director of Clinical Operations.\n\nSource: Internal Referral Process > If a patient hasn't received appointment options within 5…"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-5c9a-6cab-bfff-37f79e26aa3f",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-5c9d-63b1-8000-49c47a7d2bbb",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-5c9f-6993-8001-4a323e2cb71c",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8303-69b0-6173-8002-423d24f82ca0",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-6d21-6a52-8003-7b4a450427c3",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-7ae3-64fc-8004-ba1a028aa1c1",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "off_topic",
+      "run_id": "dad916b04339489a80978ae8159c368c",
+      "created_at": "2026-12-15T02:35:41.641+00:00",
+      "question": "What is the capital of France?",
+      "status": "no_context",
+      "route": "receive_question > route_question > retrieve > no_context_answer",
+      "sources_used": "knowledge_base",
+      "answer": "I don't have information about that in the HealthCore knowledge base. Please check with the clinic manager or the relevant team (for coverage questions, the billing team) before answering the patient.",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 1488.3,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.8,
+          "output": {
+            "question": "What is the capital of France?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1159.7,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "General knowledge question; no listed data source applies.",
+              "use_knowledge_base": true,
+              "ticket": null,
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "retrieve",
+          "duration_ms": 320.9,
+          "output": {
+            "retrieved": [],
+            "retrieved_count": 0
+          }
+        },
+        {
+          "order": 4,
+          "node": "no_context_answer",
+          "duration_ms": 2.4,
+          "output": {
+            "answer": "I don't have information about that in the HealthCore knowledge base. Please check with the clinic manager or the relevant team (for coverage questions, the billing team) before answering the patient."
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-7af4-6c78-bfff-71ee17534a4f",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-7af8-6327-8000-de53d7ec2b61",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-7afb-649a-8001-51cd8cfac050",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8303-8609-6568-8002-449eb1e6e136",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "no_context_answer"
+          ],
+          "checkpoint_id": "1f1f8303-8918-6f7e-8003-d8d9f3466e14",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-891e-6cf6-8004-f5518f977cd1",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "empty_question",
+      "run_id": "2a96f3f8c26549d3a41523225644abd5",
+      "created_at": "2026-12-15T02:35:41.648+00:00",
+      "question": "   ",
+      "status": "rejected",
+      "route": "receive_question > reject_question",
+      "sources_used": "",
+      "answer": "Please write a question.",
+      "error": "Please write a question.",
+      "failed_node": null,
+      "duration_ms": 5.0,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.4,
+          "output": {
+            "question": "",
+            "error": "Please write a question."
+          }
+        },
+        {
+          "order": 2,
+          "node": "reject_question",
+          "duration_ms": 1.4,
+          "output": {
+            "answer": "Please write a question."
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-8929-68b9-bfff-678c7ca9858c",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-892b-6d63-8000-8fec648c859e",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "reject_question"
+          ],
+          "checkpoint_id": "1f1f8303-892e-684a-8001-22717266318d",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [],
+          "checkpoint_id": "1f1f8303-8930-6ff2-8002-3e019fef76cb",
+          "state_keys": [
+            "answer",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ticket_status",
+      "run_id": "490d5f278916459181c58428671309e1",
+      "created_at": "2026-12-15T02:35:45.163+00:00",
+      "question": "What's the status of ticket 2?",
+      "status": "answered",
+      "route": "receive_question > route_question > lookup_ticket > generate_answer",
+      "sources_used": "incident_manager",
+      "answer": "Ticket #2 is open.\n\nSource: LIVE · Incident manager > Ticket #2",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3514.0,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 2.1,
+          "output": {
+            "question": "What's the status of ticket 2?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1384.2,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Ticket status requires the live incident manager.",
+              "use_knowledge_base": false,
+              "ticket": {
+                "ticket_id": 2,
+                "status": null,
+                "category": null,
+                "branch": null,
+                "origin": null,
+                "limit": 5
+              },
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_ticket",
+          "duration_ms": 105.1,
+          "output": {
+            "tool_call": {
+              "tool": "incident_lookup",
+              "request": "GET /api/incidents/2",
+              "status": "ok",
+              "latency_ms": 102.3,
+              "message": null,
+              "total_matches": 1,
+              "tickets": [
+                {
+                  "id": 2,
+                  "status": "open",
+                  "category": "patient_experience",
+                  "branch": "london_west",
+                  "updated_at": "2024-01-17T00:00:00Z"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 2022.0,
+          "output": {
+            "answer": "Ticket #2 is open.\n\nSource: LIVE · Incident manager > Ticket #2"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-8936-68f6-bfff-7c31960fc988",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-8938-624e-8000-b1cbc8cb2e8b",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-893a-62e6-8001-2ddf8652516a",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_ticket"
+          ],
+          "checkpoint_id": "1f1f8303-966c-665b-8002-9f10b606a975",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-976e-67f4-8003-eb3d76ff92c1",
+          "state_keys": [
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-aab5-631c-8004-3a1d761963cc",
+          "state_keys": [
+            "answer",
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ticket_search",
+      "run_id": "8a174a53574a46db960f1242f2897608",
+      "created_at": "2026-12-15T02:35:50.502+00:00",
+      "question": "How many billing error incidents are still open right now?",
+      "status": "answered",
+      "route": "receive_question > route_question > lookup_ticket > generate_answer",
+      "sources_used": "incident_manager",
+      "answer": "There are 6 billing error incidents open right now.\n\nSource: LIVE · Incident manager > Incident search",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 5337.1,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.1,
+          "output": {
+            "question": "How many billing error incidents are still open right now?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 2040.0,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Requires live incident counts for open billing errors.",
+              "use_knowledge_base": false,
+              "ticket": {
+                "ticket_id": null,
+                "status": "open",
+                "category": "billing_error",
+                "branch": null,
+                "origin": null,
+                "limit": 5
+              },
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_ticket",
+          "duration_ms": 54.7,
+          "output": {
+            "tool_call": {
+              "tool": "incident_lookup",
+              "request": "GET /api/incidents?status=open&category=billing_error",
+              "status": "ok",
+              "latency_ms": 53.8,
+              "message": null,
+              "total_matches": 6,
+              "tickets": [
+                {
+                  "id": 26,
+                  "status": "open",
+                  "category": "billing_error",
+                  "branch": "london_west",
+                  "updated_at": null
+                },
+                {
+                  "id": 16,
+                  "status": "open",
+                  "category": "billing_error",
+                  "branch": "london_city",
+                  "updated_at": null
+                },
+                {
+                  "id": 89,
+                  "status": "open",
+                  "category": "billing_error",
+                  "branch": "london_city",
+                  "updated_at": null
+                },
+                {
+                  "id": 8,
+                  "status": "open",
+                  "category": "billing_error",
+                  "branch": "miami_brickell",
+                  "updated_at": null
+                },
+                {
+                  "id": 22,
+                  "status": "open",
+                  "category": "billing_error",
+                  "branch": "manchester_central",
+                  "updated_at": null
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 3238.7,
+          "output": {
+            "answer": "There are 6 billing error incidents open right now.\n\nSource: LIVE · Incident manager > Incident search"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-aac0-69d2-bfff-cd882742bbd8",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-aac2-6ddf-8000-d140c5ece692",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-aac5-63f1-8001-da9386c68d02",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_ticket"
+          ],
+          "checkpoint_id": "1f1f8303-be38-69ce-8002-586959135c26",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-bebf-6504-8003-71a9c144e372",
+          "state_keys": [
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8303-dd9f-6ba6-8004-d9804cc1a3a6",
+          "state_keys": [
+            "answer",
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "inventory_stock",
+      "run_id": "93147fdd788440e4b316858faa6cde90",
+      "created_at": "2026-12-15T02:35:54.154+00:00",
+      "question": "Do we have nitrile gloves in stock?",
+      "status": "answered",
+      "route": "receive_question > route_question > lookup_inventory > generate_answer",
+      "sources_used": "inventory_manager",
+      "answer": "Yes. Current stock is 680 box; minimum is 350. Clinic 1 has 380 and clinic 4 has 300.\n\nSource: LIVE · Inventory manager > Stock",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3649.4,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.3,
+          "output": {
+            "question": "Do we have nitrile gloves in stock?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1180.9,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Stock levels require the live inventory system.",
+              "use_knowledge_base": false,
+              "ticket": null,
+              "inventory": {
+                "product_query": "nitrile gloves",
+                "limit": 5
+              }
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_inventory",
+          "duration_ms": 78.8,
+          "output": {
+            "tool_call": {
+              "tool": "inventory_lookup",
+              "request": "GET /inventory/products",
+              "status": "ok",
+              "latency_ms": 77.9,
+              "message": null,
+              "items": [
+                {
+                  "sku": "HCR-PPE-001",
+                  "name": "Nitrile gloves (box of 100)",
+                  "current_stock": 680,
+                  "min_stock": 350
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 2385.7,
+          "output": {
+            "answer": "Yes. Current stock is 680 box; minimum is 350. Clinic 1 has 380 and clinic 4 has 300.\n\nSource: LIVE · Inventory manager > Stock"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8303-ddab-62e0-bfff-27845e1e20a7",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8303-ddad-6721-8000-2247b5cdc6de",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8303-ddb0-62d7-8001-8eb7b22accc3",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_inventory"
+          ],
+          "checkpoint_id": "1f1f8303-e8f2-623b-8002-91cecc3353e6",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8303-e9b3-6e04-8003-ab0c55754ccd",
+          "state_keys": [
+            "error",
+            "inventory_result",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8304-0071-6923-8004-b972cdf4de41",
+          "state_keys": [
+            "answer",
+            "error",
+            "inventory_result",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "inventory_out_of_stock",
+      "run_id": "92e4a1e005a74ddfb3e6f22951a29643",
+      "created_at": "2026-12-15T02:35:56.075+00:00",
+      "question": "How many rapid strep test kits do we have left?",
+      "status": "answered",
+      "route": "receive_question > route_question > lookup_inventory > generate_answer",
+      "sources_used": "inventory_manager",
+      "answer": "There are **0 unit** of rapid strep test kits in stock (US), which is below the minimum of 20. The live inventory shows none by clinic.\n\nSource: LIVE · Inventory manager > Stock",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 1919.6,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.0,
+          "output": {
+            "question": "How many rapid strep test kits do we have left?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 953.3,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Stock levels require the live inventory system.",
+              "use_knowledge_base": false,
+              "ticket": null,
+              "inventory": {
+                "product_query": "rapid strep test kits",
+                "limit": 5
+              }
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_inventory",
+          "duration_ms": 52.3,
+          "output": {
+            "tool_call": {
+              "tool": "inventory_lookup",
+              "request": "GET /inventory/products",
+              "status": "ok",
+              "latency_ms": 51.5,
+              "message": null,
+              "items": [
+                {
+                  "sku": "HCR-DIAG-001",
+                  "name": "Rapid strep test kit",
+                  "current_stock": 0,
+                  "min_stock": 20
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "generate_answer",
+          "duration_ms": 909.3,
+          "output": {
+            "answer": "There are **0 unit** of rapid strep test kits in stock (US), which is below the minimum of 20. The live inventory shows none by clinic.\n\nSource: LIVE · Inventory manager > Stock"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8304-007e-6556-bfff-05eb879bb830",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8304-0081-6935-8000-d5e2afd4f980",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8304-0085-60b7-8001-d0df5194f909",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_inventory"
+          ],
+          "checkpoint_id": "1f1f8304-099b-6193-8002-58296097c703",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8304-0a1c-67a6-8003-cd7e114d3e5d",
+          "state_keys": [
+            "error",
+            "inventory_result",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8304-12c5-6ba8-8004-8475f8f5cfc2",
+          "state_keys": [
+            "answer",
+            "error",
+            "inventory_result",
+            "plan",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ticket_and_policy",
+      "run_id": "987e642f484a454dbf688911d4c38107",
+      "created_at": "2026-12-15T02:37:00.462+00:00",
+      "question": "Ticket 6 is about a patient billed for a visit their plan should cover. What's the ticket's status, and do we accept Medicaid at our Georgia clinics?",
+      "status": "answered",
+      "route": "receive_question > route_question > lookup_ticket > retrieve > generate_answer",
+      "sources_used": "incident_manager > knowledge_base",
+      "answer": "Ticket #6 is **resolved**. We do **not** currently accept Medicaid at our Georgia clinics.\n\nSource: LIVE · Incident manager > Ticket #6; Accepted Insurance Coverage > United States (Texas, Florida, Georgia)",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 64383.6,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.2,
+          "output": {
+            "question": "Ticket 6 is about a patient billed for a visit their plan should cover. What's the ticket's status, and do we accept Medicaid at our Georgia clinics?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1732.6,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Ticket status requires live incident data; Medicaid acceptance is a stable coverage policy.",
+              "use_knowledge_base": true,
+              "ticket": {
+                "ticket_id": 6,
+                "status": null,
+                "category": "billing_error",
+                "branch": null,
+                "origin": null,
+                "limit": 5
+              },
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_ticket",
+          "duration_ms": 53.9,
+          "output": {
+            "tool_call": {
+              "tool": "incident_lookup",
+              "request": "GET /api/incidents/6",
+              "status": "ok",
+              "latency_ms": 52.9,
+              "message": null,
+              "total_matches": 1,
+              "tickets": [
+                {
+                  "id": 6,
+                  "status": "resolved",
+                  "category": "billing_error",
+                  "branch": "savannah",
+                  "updated_at": "2024-01-28T00:00:00Z"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "retrieve",
+          "duration_ms": 60874.9,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "insurance-coverage",
+                "section": "United States (Texas, Florida, Georgia)",
+                "chunk_index": 0,
+                "score": 0.4544
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Every new patient must complete the following before their first appointment",
+                "chunk_index": 0,
+                "score": 0.3103
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.3059
+              }
+            ],
+            "retrieved_count": 3
+          }
+        },
+        {
+          "order": 5,
+          "node": "generate_answer",
+          "duration_ms": 1716.4,
+          "output": {
+            "answer": "Ticket #6 is **resolved**. We do **not** currently accept Medicaid at our Georgia clinics.\n\nSource: LIVE · Incident manager > Ticket #6; Accepted Insurance Coverage > United States (Texas, Florida, Georgia)"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8304-12d4-6503-bfff-f23553aa76fd",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8304-12d7-6856-8000-289bf211726c",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8304-12da-6cba-8001-4ecce3035ed6",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_ticket"
+          ],
+          "checkpoint_id": "1f1f8304-2360-6077-8002-ec874041586e",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f8304-23e4-6ae3-8003-5521838e239f",
+          "state_keys": [
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f8306-686e-6c33-8004-786cf235f5a6",
+          "state_keys": [
+            "context",
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        },
+        {
+          "step": 5,
+          "next": [],
+          "checkpoint_id": "1f1f8306-78cc-6c11-8005-4685a6435afe",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ticket_not_found",
+      "run_id": "e39dc948518e40efb7d4abca54772c10",
+      "created_at": "2026-12-15T02:37:02.138+00:00",
+      "question": "Can you check ticket 99999 for me?",
+      "status": "tool_fallback",
+      "route": "receive_question > route_question > lookup_ticket > tool_fallback_answer",
+      "sources_used": "incident_manager",
+      "answer": "I couldn't find ticket #99999 in the incident manager. Please double-check the number.",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 1672.0,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 7.7,
+          "output": {
+            "question": "Can you check ticket 99999 for me?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1600.2,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Check the live incident system for ticket 99999.",
+              "use_knowledge_base": false,
+              "ticket": {
+                "ticket_id": 99999,
+                "status": null,
+                "category": null,
+                "branch": null,
+                "origin": null,
+                "limit": 5
+              },
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_ticket",
+          "duration_ms": 63.1,
+          "output": {
+            "tool_call": {
+              "tool": "incident_lookup",
+              "request": "GET /api/incidents/99999",
+              "status": "not_found",
+              "latency_ms": 61.5,
+              "message": "Ticket 99999 does not exist",
+              "total_matches": 0,
+              "tickets": []
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "tool_fallback_answer",
+          "duration_ms": 0.8,
+          "output": {
+            "answer": "I couldn't find ticket #99999 in the incident manager. Please double-check the number."
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8306-78e4-6288-bfff-dc9af01e1d68",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8306-78e8-646c-8000-939f091dc19d",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8306-78f0-676b-8001-245eb180bf9e",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_ticket"
+          ],
+          "checkpoint_id": "1f1f8306-8832-644a-8002-ade7e13904e6",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "tool_fallback_answer"
+          ],
+          "checkpoint_id": "1f1f8306-88cd-62df-8003-ff87ed7d1de6",
+          "state_keys": [
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8306-88ce-6eed-8004-e9b479700f91",
+          "state_keys": [
+            "answer",
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "ticket_service_down",
+      "run_id": "0e454b2f671e45cda8a662b4eaa9a655",
+      "created_at": "2026-12-15T02:37:04.129+00:00",
+      "question": "What's the status of ticket 2?",
+      "status": "tool_fallback",
+      "route": "receive_question > route_question > lookup_ticket > tool_fallback_answer",
+      "sources_used": "incident_manager",
+      "answer": "I couldn't confirm that ticket's status right now: the incident manager didn't respond. Please try again in a moment or check it on the Incidents page.",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 1990.4,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 1.2,
+          "output": {
+            "question": "What's the status of ticket 2?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "route_question",
+          "duration_ms": 1938.7,
+          "output": {
+            "plan": {
+              "router": "llm",
+              "reason": "Ticket status requires the live incident manager.",
+              "use_knowledge_base": false,
+              "ticket": {
+                "ticket_id": 2,
+                "status": null,
+                "category": null,
+                "branch": null,
+                "origin": null,
+                "limit": 5
+              },
+              "inventory": null
+            }
+          }
+        },
+        {
+          "order": 3,
+          "node": "lookup_ticket",
+          "duration_ms": 49.6,
+          "output": {
+            "tool_call": {
+              "tool": "incident_lookup",
+              "request": "GET /api/incidents/2",
+              "status": "error",
+              "latency_ms": 48.6,
+              "message": "unreachable: ConnectError",
+              "total_matches": 0,
+              "tickets": []
+            }
+          }
+        },
+        {
+          "order": 4,
+          "node": "tool_fallback_answer",
+          "duration_ms": 0.8,
+          "output": {
+            "answer": "I couldn't confirm that ticket's status right now: the incident manager didn't respond. Please try again in a moment or check it on the Incidents page."
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f8306-88d2-668f-bfff-b81b18378222",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f8306-88d3-63cf-8000-ebb15a4527f8",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "route_question"
+          ],
+          "checkpoint_id": "1f1f8306-88d4-66fc-8001-476ebe6c8983",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "lookup_ticket"
+          ],
+          "checkpoint_id": "1f1f8306-9b4f-6fcd-8002-f74b345aabb5",
+          "state_keys": [
+            "error",
+            "plan",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [
+            "tool_fallback_answer"
+          ],
+          "checkpoint_id": "1f1f8306-9bca-6611-8003-e01b380fad65",
+          "state_keys": [
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        },
+        {
+          "step": 4,
+          "next": [],
+          "checkpoint_id": "1f1f8306-9bcb-6d53-8004-e430a32f6eb9",
+          "state_keys": [
+            "answer",
+            "error",
+            "plan",
+            "question",
+            "ticket_result"
+          ]
+        }
+      ]
+    }
+  ]
+}

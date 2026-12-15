@@ -1,0 +1,140 @@
+{
+  "embedding_model": "online/openrouter/perplexity/pplx-embed-v1-0.6b",
+  "generation_model": "online/openrouter/openai/gpt-6-luna",
+  "min_score": 0.3,
+  "tool_timeout_seconds": 4.0,
+  "case_id": "ticket_service_down",
+  "run_id": "0e454b2f671e45cda8a662b4eaa9a655",
+  "created_at": "2026-12-15T02:37:04.129+00:00",
+  "question": "What's the status of ticket 2?",
+  "status": "tool_fallback",
+  "route": "receive_question > route_question > lookup_ticket > tool_fallback_answer",
+  "sources_used": "incident_manager",
+  "answer": "I couldn't confirm that ticket's status right now: the incident manager didn't respond. Please try again in a moment or check it on the Incidents page.",
+  "error": null,
+  "failed_node": null,
+  "duration_ms": 1990.4,
+  "steps": [
+    {
+      "order": 1,
+      "node": "receive_question",
+      "duration_ms": 1.2,
+      "output": {
+        "question": "What's the status of ticket 2?"
+      }
+    },
+    {
+      "order": 2,
+      "node": "route_question",
+      "duration_ms": 1938.7,
+      "output": {
+        "plan": {
+          "router": "llm",
+          "reason": "Ticket status requires the live incident manager.",
+          "use_knowledge_base": false,
+          "ticket": {
+            "ticket_id": 2,
+            "status": null,
+            "category": null,
+            "branch": null,
+            "origin": null,
+            "limit": 5
+          },
+          "inventory": null
+        }
+      }
+    },
+    {
+      "order": 3,
+      "node": "lookup_ticket",
+      "duration_ms": 49.6,
+      "output": {
+        "tool_call": {
+          "tool": "incident_lookup",
+          "request": "GET /api/incidents/2",
+          "status": "error",
+          "latency_ms": 48.6,
+          "message": "unreachable: ConnectError",
+          "total_matches": 0,
+          "tickets": []
+        }
+      }
+    },
+    {
+      "order": 4,
+      "node": "tool_fallback_answer",
+      "duration_ms": 0.8,
+      "output": {
+        "answer": "I couldn't confirm that ticket's status right now: the incident manager didn't respond. Please try again in a moment or check it on the Incidents page."
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "step": -1,
+      "next": [
+        "__start__"
+      ],
+      "checkpoint_id": "1f1f8306-88d2-668f-bfff-b81b18378222",
+      "state_keys": []
+    },
+    {
+      "step": 0,
+      "next": [
+        "receive_question"
+      ],
+      "checkpoint_id": "1f1f8306-88d3-63cf-8000-ebb15a4527f8",
+      "state_keys": [
+        "question"
+      ]
+    },
+    {
+      "step": 1,
+      "next": [
+        "route_question"
+      ],
+      "checkpoint_id": "1f1f8306-88d4-66fc-8001-476ebe6c8983",
+      "state_keys": [
+        "error",
+        "question"
+      ]
+    },
+    {
+      "step": 2,
+      "next": [
+        "lookup_ticket"
+      ],
+      "checkpoint_id": "1f1f8306-9b4f-6fcd-8002-f74b345aabb5",
+      "state_keys": [
+        "error",
+        "plan",
+        "question"
+      ]
+    },
+    {
+      "step": 3,
+      "next": [
+        "tool_fallback_answer"
+      ],
+      "checkpoint_id": "1f1f8306-9bca-6611-8003-e01b380fad65",
+      "state_keys": [
+        "error",
+        "plan",
+        "question",
+        "ticket_result"
+      ]
+    },
+    {
+      "step": 4,
+      "next": [],
+      "checkpoint_id": "1f1f8306-9bcb-6d53-8004-e430a32f6eb9",
+      "state_keys": [
+        "answer",
+        "error",
+        "plan",
+        "question",
+        "ticket_result"
+      ]
+    }
+  ]
+}

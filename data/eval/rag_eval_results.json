@@ -1,0 +1,541 @@
+{
+  "collection": "healthcore_knowledge",
+  "points_in_collection": 14,
+  "embedding_model": "online/openrouter/perplexity/pplx-embed-v1-0.6b",
+  "generation_model": "online/openrouter/openai/gpt-6-luna",
+  "min_score_in_use": 0.3,
+  "k": 3,
+  "recall_at_3": 1.0,
+  "hits": 17,
+  "total": 17,
+  "queries": [
+    {
+      "id": "ins-1",
+      "question": "Do you accept Medicaid at the Georgia clinics?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.5603,
+      "expected_score": 0.5603,
+      "top3": [
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 0,
+          "score": 0.5603
+        },
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 1,
+          "score": 0.24
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.2172
+        }
+      ]
+    },
+    {
+      "id": "ins-2",
+      "question": "Can a patient without insurance get a discount?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.3689,
+      "expected_score": 0.3689,
+      "top3": [
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 0,
+          "score": 0.3689
+        },
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 1,
+          "score": 0.3648
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 1,
+          "score": 0.3112
+        }
+      ]
+    },
+    {
+      "id": "ins-3",
+      "question": "How does NHS coverage work at the London clinic?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6417,
+      "expected_score": 0.6417,
+      "top3": [
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 1,
+          "score": 0.6417
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.3267
+        },
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 0,
+          "score": 0.3218
+        }
+      ]
+    },
+    {
+      "id": "ins-4",
+      "question": "A patient has Kaiser Permanente insurance. Can I tell them they're covered?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.4258,
+      "expected_score": 0.4258,
+      "top3": [
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 2,
+          "score": 0.4258
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.3139
+        },
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 0,
+          "score": 0.2846
+        }
+      ]
+    },
+    {
+      "id": "app-1",
+      "question": "Is there a charge for cancelling 12 hours in advance?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6253,
+      "expected_score": 0.6253,
+      "top3": [
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 1,
+          "score": 0.6253
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 2,
+          "score": 0.375
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 3,
+          "score": 0.3656
+        }
+      ]
+    },
+    {
+      "id": "app-2",
+      "question": "How soon can a patient usually get a routine appointment?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6642,
+      "expected_score": 0.6642,
+      "top3": [
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 0,
+          "score": 0.6642
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 3,
+          "score": 0.47
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 2,
+          "score": 0.4444
+        }
+      ]
+    },
+    {
+      "id": "app-3",
+      "question": "When does the system send appointment reminders?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6841,
+      "expected_score": 0.6841,
+      "top3": [
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 2,
+          "score": 0.6841
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 3,
+          "score": 0.3782
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 0,
+          "score": 0.3538
+        }
+      ]
+    },
+    {
+      "id": "app-4",
+      "question": "A patient missed three appointments recently. Can I book them a routine visit?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.5729,
+      "expected_score": 0.5729,
+      "top3": [
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 3,
+          "score": 0.5729
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 0,
+          "score": 0.5134
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 2,
+          "score": 0.4042
+        }
+      ]
+    },
+    {
+      "id": "app-5",
+      "question": "Does a Medicare patient pay the fee if they don't show up?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.4779,
+      "expected_score": 0.4779,
+      "top3": [
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 1,
+          "score": 0.4779
+        },
+        {
+          "source_document": "appointment-policy",
+          "chunk_index": 3,
+          "score": 0.4509
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 2,
+          "score": 0.3125
+        }
+      ]
+    },
+    {
+      "id": "ref-1",
+      "question": "What are the steps when a doctor refers a patient to a specialist?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6731,
+      "expected_score": 0.6731,
+      "top3": [
+        {
+          "source_document": "referral-process",
+          "chunk_index": 0,
+          "score": 0.6731
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 3,
+          "score": 0.4805
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 2,
+          "score": 0.4504
+        }
+      ]
+    },
+    {
+      "id": "ref-2",
+      "question": "How long does an internal referral take?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.74,
+      "expected_score": 0.74,
+      "top3": [
+        {
+          "source_document": "referral-process",
+          "chunk_index": 1,
+          "score": 0.74
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 2,
+          "score": 0.6832
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 3,
+          "score": 0.5709
+        }
+      ]
+    },
+    {
+      "id": "ref-3",
+      "question": "A patient still has no specialist appointment options a week after the referral. What should I do?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6314,
+      "expected_score": 0.6314,
+      "top3": [
+        {
+          "source_document": "referral-process",
+          "chunk_index": 2,
+          "score": 0.6314
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 0,
+          "score": 0.5103
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 3,
+          "score": 0.5011
+        }
+      ]
+    },
+    {
+      "id": "ref-4",
+      "question": "Can we refer a patient to a cardiologist outside HealthCore?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6262,
+      "expected_score": 0.6262,
+      "top3": [
+        {
+          "source_document": "referral-process",
+          "chunk_index": 3,
+          "score": 0.6262
+        },
+        {
+          "source_document": "referral-process",
+          "chunk_index": 0,
+          "score": 0.6001
+        },
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 0,
+          "score": 0.4098
+        }
+      ]
+    },
+    {
+      "id": "new-1",
+      "question": "What do I need to bring to my first appointment?",
+      "hit": true,
+      "rank": 2,
+      "top1_score": 0.5355,
+      "expected_score": 0.5206,
+      "top3": [
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.5355
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 1,
+          "score": 0.5206
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 2,
+          "score": 0.3061
+        }
+      ]
+    },
+    {
+      "id": "new-2",
+      "question": "What paperwork must a new patient finish before their first visit?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.7706,
+      "expected_score": 0.7706,
+      "top3": [
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.7706
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 1,
+          "score": 0.6373
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 2,
+          "score": 0.6259
+        }
+      ]
+    },
+    {
+      "id": "new-3",
+      "question": "What happens if a new patient didn't fill in the medical history form?",
+      "hit": true,
+      "rank": 1,
+      "top1_score": 0.6983,
+      "expected_score": 0.6983,
+      "top3": [
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 2,
+          "score": 0.6983
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.5846
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 1,
+          "score": 0.3886
+        }
+      ]
+    },
+    {
+      "id": "new-4",
+      "question": "Which data-processing consent form do we use for a patient at the Manchester clinic?",
+      "hit": true,
+      "rank": 2,
+      "top1_score": 0.4056,
+      "expected_score": 0.3745,
+      "top3": [
+        {
+          "source_document": "insurance-coverage",
+          "chunk_index": 1,
+          "score": 0.4056
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 0,
+          "score": 0.3745
+        },
+        {
+          "source_document": "new-patient-checklist",
+          "chunk_index": 2,
+          "score": 0.2431
+        }
+      ]
+    }
+  ],
+  "off_topic": [
+    {
+      "id": "off-1",
+      "question": "What is the capital of France?",
+      "top1_score": 0.0045
+    },
+    {
+      "id": "off-2",
+      "question": "Can you recommend a good pizza place near the clinic?",
+      "top1_score": 0.2399
+    },
+    {
+      "id": "off-3",
+      "question": "How do I reset my laptop password?",
+      "top1_score": 0.0726
+    },
+    {
+      "id": "off-4",
+      "question": "What will the weather be like tomorrow in Houston?",
+      "top1_score": 0.1054
+    },
+    {
+      "id": "off-5",
+      "question": "Who won the football World Cup in 2022?",
+      "top1_score": -0.0202
+    }
+  ],
+  "threshold_sweep": [
+    {
+      "min_score": 0.2,
+      "recall_at_3_kept": 1.0,
+      "off_topic_rejected": 0.8
+    },
+    {
+      "min_score": 0.25,
+      "recall_at_3_kept": 1.0,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.3,
+      "recall_at_3_kept": 1.0,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.35,
+      "recall_at_3_kept": 1.0,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.4,
+      "recall_at_3_kept": 0.882,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.45,
+      "recall_at_3_kept": 0.824,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.5,
+      "recall_at_3_kept": 0.765,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.55,
+      "recall_at_3_kept": 0.706,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.6,
+      "recall_at_3_kept": 0.588,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.65,
+      "recall_at_3_kept": 0.353,
+      "off_topic_rejected": 1.0
+    },
+    {
+      "min_score": 0.7,
+      "recall_at_3_kept": 0.118,
+      "off_topic_rejected": 1.0
+    }
+  ],
+  "suggested_min_score": 0.3,
+  "demo_answers": [
+    {
+      "question": "Is there a charge for cancelling 12 hours in advance?",
+      "answer": "Cancelling 12 hours in advance is less than 24 hours’ notice, so private-pay patients are charged 50 USD (or 40 GBP in the UK). Medicare or Medicaid patients are not charged a no-show fee; the incident is logged in their record.\n\nSource: Appointment and Cancellation Policy > Cancellation policy"
+    },
+    {
+      "question": "What do I need to bring to my first appointment?",
+      "answer": "Please bring:\n\n- A valid ID document.\n- Your insurance card, if applicable.\n- A list of your current medications, if warranted by the reason for your visit.\n\nIf you haven’t completed the medical history form before your appointment, you can still be seen, but your consultation time will be reduced while the physician completes it with you.\n\nSource: New Patient Checklist > Documents the patient should bring on the day of the appointment; New Patient Checklist > A new patient who hasn't completed the medical history…"
+    },
+    {
+      "question": "Do you accept Kaiser Permanente?",
+      "answer": "**United States:** Kaiser Permanente isn’t listed in the coverage information, so it must be verified with the billing team, Tom Callahan, first.\n\n**United Kingdom:** Kaiser Permanente isn’t listed in the available coverage information, so it must be verified with the billing team, Tom Callahan, first.\n\nSource: Accepted Insurance Coverage > United States (Texas, Florida, Georgia)"
+    },
+    {
+      "question": "What is the capital of France?",
+      "answer": "The knowledge base doesn’t have that information. Please check with the clinic manager or the relevant team."
+    }
+  ]
+}
