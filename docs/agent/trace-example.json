@@ -1,0 +1,121 @@
+{
+  "embedding_model": "online/openrouter/perplexity/pplx-embed-v1-0.6b",
+  "generation_model": "online/openrouter/openai/gpt-6-luna",
+  "min_score": 0.3,
+  "case_id": "cancel_12h",
+  "run_id": "dabe2ce5ba44443090755aad964ebd5b",
+  "created_at": "2026-12-15T02:13:28.578+00:00",
+  "question": "Is there a charge for cancelling 12 hours in advance?",
+  "status": "answered",
+  "route": "receive_question > retrieve > generate_answer",
+  "answer": "Cancelling 12 hours in advance is less than 24 hours, so the charge for private-pay patients is **50 USD in the United States** or **40 GBP in the UK**. Medicare and Medicaid patients are not charged this fee; the incident is logged in their record.\n\nSource: Appointment and Cancellation Policy > Cancellation policy",
+  "error": null,
+  "failed_node": null,
+  "duration_ms": 63043.5,
+  "steps": [
+    {
+      "order": 1,
+      "node": "receive_question",
+      "duration_ms": 4.3,
+      "output": {
+        "question": "Is there a charge for cancelling 12 hours in advance?"
+      }
+    },
+    {
+      "order": 2,
+      "node": "retrieve",
+      "duration_ms": 335.0,
+      "output": {
+        "retrieved": [
+          {
+            "source_document": "appointment-policy",
+            "section": "Cancellation policy",
+            "chunk_index": 1,
+            "score": 0.6253
+          },
+          {
+            "source_document": "appointment-policy",
+            "section": "Automated reminders",
+            "chunk_index": 2,
+            "score": 0.375
+          },
+          {
+            "source_document": "appointment-policy",
+            "section": "A patient with 3 no-shows in the last 6…",
+            "chunk_index": 3,
+            "score": 0.3656
+          },
+          {
+            "source_document": "appointment-policy",
+            "section": "Booking appointments",
+            "chunk_index": 0,
+            "score": 0.3148
+          }
+        ],
+        "retrieved_count": 4
+      }
+    },
+    {
+      "order": 3,
+      "node": "generate_answer",
+      "duration_ms": 62703.2,
+      "output": {
+        "answer": "Cancelling 12 hours in advance is less than 24 hours, so the charge for private-pay patients is **50 USD in the United States** or **40 GBP in the UK**. Medicare and Medicaid patients are not charged this fee; the incident is logged in their record.\n\nSource: Appointment and Cancellation Policy > Cancellation policy"
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "step": -1,
+      "next": [
+        "__start__"
+      ],
+      "checkpoint_id": "1f1f82cf-86d8-6cfb-bfff-b0bda822593e",
+      "state_keys": []
+    },
+    {
+      "step": 0,
+      "next": [
+        "receive_question"
+      ],
+      "checkpoint_id": "1f1f82cf-86db-678b-8000-47ac35c2c1f5",
+      "state_keys": [
+        "question"
+      ]
+    },
+    {
+      "step": 1,
+      "next": [
+        "retrieve"
+      ],
+      "checkpoint_id": "1f1f82cf-86dd-6c1b-8001-0ad8d52d092e",
+      "state_keys": [
+        "error",
+        "question"
+      ]
+    },
+    {
+      "step": 2,
+      "next": [
+        "generate_answer"
+      ],
+      "checkpoint_id": "1f1f82cf-8a0f-60fb-8002-ea5231157791",
+      "state_keys": [
+        "context",
+        "error",
+        "question"
+      ]
+    },
+    {
+      "step": 3,
+      "next": [],
+      "checkpoint_id": "1f1f82d1-e006-6aa1-8003-dd6ee53d3e65",
+      "state_keys": [
+        "answer",
+        "context",
+        "error",
+        "question"
+      ]
+    }
+  ]
+}

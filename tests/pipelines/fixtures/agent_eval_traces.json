@@ -1,0 +1,744 @@
+{
+  "embedding_model": "online/openrouter/perplexity/pplx-embed-v1-0.6b",
+  "generation_model": "online/openrouter/openai/gpt-6-luna",
+  "min_score": 0.3,
+  "traces": [
+    {
+      "case_id": "cancel_12h",
+      "run_id": "dabe2ce5ba44443090755aad964ebd5b",
+      "created_at": "2026-12-15T02:13:28.578+00:00",
+      "question": "Is there a charge for cancelling 12 hours in advance?",
+      "status": "answered",
+      "route": "receive_question > retrieve > generate_answer",
+      "answer": "Cancelling 12 hours in advance is less than 24 hours, so the charge for private-pay patients is **50 USD in the United States** or **40 GBP in the UK**. Medicare and Medicaid patients are not charged this fee; the incident is logged in their record.\n\nSource: Appointment and Cancellation Policy > Cancellation policy",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 63043.5,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.3,
+          "output": {
+            "question": "Is there a charge for cancelling 12 hours in advance?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "retrieve",
+          "duration_ms": 335.0,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "appointment-policy",
+                "section": "Cancellation policy",
+                "chunk_index": 1,
+                "score": 0.6253
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "Automated reminders",
+                "chunk_index": 2,
+                "score": 0.375
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.3656
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "Booking appointments",
+                "chunk_index": 0,
+                "score": 0.3148
+              }
+            ],
+            "retrieved_count": 4
+          }
+        },
+        {
+          "order": 3,
+          "node": "generate_answer",
+          "duration_ms": 62703.2,
+          "output": {
+            "answer": "Cancelling 12 hours in advance is less than 24 hours, so the charge for private-pay patients is **50 USD in the United States** or **40 GBP in the UK**. Medicare and Medicaid patients are not charged this fee; the incident is logged in their record.\n\nSource: Appointment and Cancellation Policy > Cancellation policy"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82cf-86d8-6cfb-bfff-b0bda822593e",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82cf-86db-678b-8000-47ac35c2c1f5",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f82cf-86dd-6c1b-8001-0ad8d52d092e",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f82cf-8a0f-60fb-8002-ea5231157791",
+          "state_keys": [
+            "context",
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [],
+          "checkpoint_id": "1f1f82d1-e006-6aa1-8003-dd6ee53d3e65",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "medicaid_georgia",
+      "run_id": "a154b9c731944d9c9437882392eb723d",
+      "created_at": "2026-12-15T02:13:30.138+00:00",
+      "question": "Do you accept Medicaid at our Georgia clinics?",
+      "status": "answered",
+      "route": "receive_question > retrieve > generate_answer",
+      "answer": "No. Medicaid is accepted at our Texas and Florida clinics, but not currently at our Georgia locations.\n\nSource: Accepted Insurance Coverage > United States (Texas, Florida, Georgia)",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 1551.8,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 10.6,
+          "output": {
+            "question": "Do you accept Medicaid at our Georgia clinics?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "retrieve",
+          "duration_ms": 434.5,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "insurance-coverage",
+                "section": "United States (Texas, Florida, Georgia)",
+                "chunk_index": 0,
+                "score": 0.5554
+              }
+            ],
+            "retrieved_count": 1
+          }
+        },
+        {
+          "order": 3,
+          "node": "generate_answer",
+          "duration_ms": 1106.1,
+          "output": {
+            "answer": "No. Medicaid is accepted at our Texas and Florida clinics, but not currently at our Georgia locations.\n\nSource: Accepted Insurance Coverage > United States (Texas, Florida, Georgia)"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82d1-e036-6563-bfff-b031878deaf6",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82d1-e038-68fb-8000-8efd785060af",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f82d1-e03b-60eb-8001-da4a45a27b50",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f82d1-e45e-6ae1-8002-3b251150041b",
+          "state_keys": [
+            "context",
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [],
+          "checkpoint_id": "1f1f82d1-eeea-6845-8003-de0f9c950ba2",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "unlisted_insurer",
+      "run_id": "c1bec52a210f4d8792e331a29090c733",
+      "created_at": "2026-12-15T02:13:33.263+00:00",
+      "question": "A patient has Kaiser Permanente. Can I confirm they're covered?",
+      "status": "answered",
+      "route": "receive_question > retrieve > generate_answer",
+      "answer": "- **United States:** I can’t confirm coverage for Kaiser Permanente from the information available. Please verify with the billing team (Tom Callahan) first.\n- **United Kingdom:** I can’t confirm coverage for Kaiser Permanente from the information available. Please verify with the billing team (Tom Callahan) first.\n\nSource: Accepted Insurance Coverage > No coordinator should confirm coverage for an insurer not…",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 3122.9,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.2,
+          "output": {
+            "question": "A patient has Kaiser Permanente. Can I confirm they're covered?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "retrieve",
+          "duration_ms": 345.0,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "insurance-coverage",
+                "section": "No coordinator should confirm coverage for an insurer not…",
+                "chunk_index": 2,
+                "score": 0.4139
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Every new patient must complete the following before their first appointment",
+                "chunk_index": 0,
+                "score": 0.3531
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "A new patient who hasn't completed the medical history…",
+                "chunk_index": 2,
+                "score": 0.3007
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.3006
+              }
+            ],
+            "retrieved_count": 4
+          }
+        },
+        {
+          "order": 3,
+          "node": "generate_answer",
+          "duration_ms": 2772.7,
+          "output": {
+            "answer": "- **United States:** I can’t confirm coverage for Kaiser Permanente from the information available. Please verify with the billing team (Tom Callahan) first.\n- **United Kingdom:** I can’t confirm coverage for Kaiser Permanente from the information available. Please verify with the billing team (Tom Callahan) first.\n\nSource: Accepted Insurance Coverage > No coordinator should confirm coverage for an insurer not…"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82d1-eef7-667f-bfff-8029dda437ca",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82d1-eefb-64ae-8000-43c35e1828de",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f82d1-eefe-6646-8001-7cb9e147c882",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f82d1-f247-6e7a-8002-365650beeee9",
+          "state_keys": [
+            "context",
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [],
+          "checkpoint_id": "1f1f82d2-0cb5-690b-8003-4979856257c6",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "first_appointment",
+      "run_id": "e321a25a79d54276b1220e36658b27fc",
+      "created_at": "2026-12-15T02:13:37.287+00:00",
+      "question": "What does a new patient need to bring to their first appointment?",
+      "status": "answered",
+      "route": "receive_question > retrieve > generate_answer",
+      "answer": "Please bring:\n- A valid ID document.\n- Your insurance card, if applicable.\n- A list of current medications, if warranted by the reason for your visit.\n\nYour medical history form should be completed before your first appointment; it’s available on the portal or on paper at the front desk.\n\nSource: New Patient Checklist > Documents the patient should bring on the day of the appointment; New Patient Checklist > Every new patient must complete the following before their first appointment",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 4021.1,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 4.9,
+          "output": {
+            "question": "What does a new patient need to bring to their first appointment?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "retrieve",
+          "duration_ms": 355.7,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Every new patient must complete the following before their first appointment",
+                "chunk_index": 0,
+                "score": 0.7452
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "Documents the patient should bring on the day of the appointment",
+                "chunk_index": 1,
+                "score": 0.7081
+              },
+              {
+                "source_document": "new-patient-checklist",
+                "section": "A new patient who hasn't completed the medical history…",
+                "chunk_index": 2,
+                "score": 0.532
+              }
+            ],
+            "retrieved_count": 3
+          }
+        },
+        {
+          "order": 3,
+          "node": "generate_answer",
+          "duration_ms": 3659.6,
+          "output": {
+            "answer": "Please bring:\n- A valid ID document.\n- Your insurance card, if applicable.\n- A list of current medications, if warranted by the reason for your visit.\n\nYour medical history form should be completed before your first appointment; it’s available on the portal or on paper at the front desk.\n\nSource: New Patient Checklist > Documents the patient should bring on the day of the appointment; New Patient Checklist > Every new patient must complete the following before their first appointment"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82d2-0cc9-64ee-bfff-a6222148c736",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82d2-0ccb-6f82-8000-07a79c71992d",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f82d2-0cce-6a28-8001-a9604ec1111c",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f82d2-1032-6cf9-8002-78d4b03947fd",
+          "state_keys": [
+            "context",
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [],
+          "checkpoint_id": "1f1f82d2-3316-6c02-8003-b7880edb9514",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "referral_escalation",
+      "run_id": "923be465dab64a1abb88c53b9c6dcdb4",
+      "created_at": "2026-12-15T02:13:39.727+00:00",
+      "question": "A patient has had no specialist appointment options 6 business days after the referral. What do I do?",
+      "status": "answered",
+      "route": "receive_question > retrieve > generate_answer",
+      "answer": "Since it has been 6 business days without appointment options, escalate the case directly to Marcus Reid (Director of Clinical Operations).\n\nSource: Internal Referral Process > If a patient hasn't received appointment options within 5…",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 2437.0,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 5.1,
+          "output": {
+            "question": "A patient has had no specialist appointment options 6 business days after the referral. What do I do?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "retrieve",
+          "duration_ms": 333.7,
+          "output": {
+            "retrieved": [
+              {
+                "source_document": "referral-process",
+                "section": "If a patient hasn't received appointment options within 5…",
+                "chunk_index": 2,
+                "score": 0.6777
+              },
+              {
+                "source_document": "referral-process",
+                "section": "When a primary care physician refers a patient to a specialist within…",
+                "chunk_index": 0,
+                "score": 0.5229
+              },
+              {
+                "source_document": "referral-process",
+                "section": "Referrals to specialists outside the HealthCore network do not…",
+                "chunk_index": 3,
+                "score": 0.4924
+              },
+              {
+                "source_document": "appointment-policy",
+                "section": "A patient with 3 no-shows in the last 6…",
+                "chunk_index": 3,
+                "score": 0.4855
+              },
+              {
+                "source_document": "referral-process",
+                "section": "Target completed-referral time",
+                "chunk_index": 1,
+                "score": 0.4762
+              }
+            ],
+            "retrieved_count": 5
+          }
+        },
+        {
+          "order": 3,
+          "node": "generate_answer",
+          "duration_ms": 2097.6,
+          "output": {
+            "answer": "Since it has been 6 business days without appointment options, escalate the case directly to Marcus Reid (Director of Clinical Operations).\n\nSource: Internal Referral Process > If a patient hasn't received appointment options within 5…"
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82d2-3327-6192-bfff-d85ec0cccd76",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82d2-332b-62ad-8000-30fb77ac58b5",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f82d2-332f-6317-8001-19358ab03c9a",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "generate_answer"
+          ],
+          "checkpoint_id": "1f1f82d2-365d-6f0a-8002-69d3b84c279a",
+          "state_keys": [
+            "context",
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [],
+          "checkpoint_id": "1f1f82d2-4a5d-60b5-8003-5fef61618eb4",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "off_topic",
+      "run_id": "b1de8f5927f04bcc8ec81e9aa9d15b08",
+      "created_at": "2026-12-15T02:13:40.998+00:00",
+      "question": "What is the capital of France?",
+      "status": "no_context",
+      "route": "receive_question > retrieve > no_context_answer",
+      "answer": "I don't have information about that in the HealthCore knowledge base. Please check with the clinic manager or the relevant team (for coverage questions, the billing team) before answering the patient.",
+      "error": null,
+      "failed_node": null,
+      "duration_ms": 1268.2,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.7,
+          "output": {
+            "question": "What is the capital of France?"
+          }
+        },
+        {
+          "order": 2,
+          "node": "retrieve",
+          "duration_ms": 1261.3,
+          "output": {
+            "retrieved": [],
+            "retrieved_count": 0
+          }
+        },
+        {
+          "order": 3,
+          "node": "no_context_answer",
+          "duration_ms": 2.7,
+          "output": {
+            "answer": "I don't have information about that in the HealthCore knowledge base. Please check with the clinic manager or the relevant team (for coverage questions, the billing team) before answering the patient."
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82d2-4a69-66a3-bfff-b6295e06d2f0",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82d2-4a6b-6ecd-8000-48711c72368a",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "retrieve"
+          ],
+          "checkpoint_id": "1f1f82d2-4a6e-6f3d-8001-a2e35b9465bf",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [
+            "no_context_answer"
+          ],
+          "checkpoint_id": "1f1f82d2-5674-6a55-8002-0f42a83e018f",
+          "state_keys": [
+            "context",
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 3,
+          "next": [],
+          "checkpoint_id": "1f1f82d2-567b-6a28-8003-1f741c147ea4",
+          "state_keys": [
+            "answer",
+            "context",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "empty_question",
+      "run_id": "1b421041f10d4a8e807b5ecf93834c3e",
+      "created_at": "2026-12-15T02:13:41.004+00:00",
+      "question": "   ",
+      "status": "rejected",
+      "route": "receive_question > reject_question",
+      "answer": "Please write a question.",
+      "error": "Please write a question.",
+      "failed_node": null,
+      "duration_ms": 4.7,
+      "steps": [
+        {
+          "order": 1,
+          "node": "receive_question",
+          "duration_ms": 3.6,
+          "output": {
+            "question": "",
+            "error": "Please write a question."
+          }
+        },
+        {
+          "order": 2,
+          "node": "reject_question",
+          "duration_ms": 1.0,
+          "output": {
+            "answer": "Please write a question."
+          }
+        }
+      ],
+      "checkpoints": [
+        {
+          "step": -1,
+          "next": [
+            "__start__"
+          ],
+          "checkpoint_id": "1f1f82d2-5686-6a4a-bfff-d73684b26bf6",
+          "state_keys": []
+        },
+        {
+          "step": 0,
+          "next": [
+            "receive_question"
+          ],
+          "checkpoint_id": "1f1f82d2-5688-6ed8-8000-5f725d16614b",
+          "state_keys": [
+            "question"
+          ]
+        },
+        {
+          "step": 1,
+          "next": [
+            "reject_question"
+          ],
+          "checkpoint_id": "1f1f82d2-568b-674f-8001-2bcab9784fa3",
+          "state_keys": [
+            "error",
+            "question"
+          ]
+        },
+        {
+          "step": 2,
+          "next": [],
+          "checkpoint_id": "1f1f82d2-568d-66df-8002-4c612adab2e3",
+          "state_keys": [
+            "answer",
+            "error",
+            "question"
+          ]
+        }
+      ]
+    }
+  ]
+}
