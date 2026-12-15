@@ -23,11 +23,11 @@ from data.process.rag import COLLECTION_NAME, embed, get_llm_client, get_qdrant_
 
 logger = logging.getLogger(__name__)
 
-GENERATION_MODEL = os.getenv("GENERATION_MODEL", "gpt-4o-mini")
+GENERATION_MODEL = os.getenv("GENERATION_MODEL", "online/openrouter/openai/gpt-6-luna")
 
 # Cosine-similarity floor. Calibrated with data/eval/run_eval.py against the
 # 4Geeks embeddings model (see docs/rag/rag-design.md, "Similarity threshold").
-DEFAULT_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.40"))
+DEFAULT_MIN_SCORE = float(os.getenv("RAG_MIN_SCORE", "0.30"))
 DEFAULT_K = int(os.getenv("RAG_TOP_K", "5"))
 
 NO_CONTEXT_MARKER = "NO RELEVANT CONTEXT WAS FOUND IN THE KNOWLEDGE BASE."

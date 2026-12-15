@@ -57,7 +57,7 @@ SOURCE_DOCUMENTS = {
 }
 
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "https://llm.4geeks.ai/v1")
-EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
+EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "online/openrouter/perplexity/pplx-embed-v1-0.6b")
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
 
 # Fixed namespace so point ids are deterministic across runs and machines.
