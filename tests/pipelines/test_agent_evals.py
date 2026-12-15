@@ -18,7 +18,10 @@ import pytest
 FIXTURE = Path(__file__).parent / "fixtures" / "agent_eval_traces.json"
 TRACES = {t["case_id"]: t for t in json.loads(FIXTURE.read_text(encoding="utf-8"))["traces"]}
 
-ANSWERED = [cid for cid, t in TRACES.items() if t["status"] == "answered"]
+# Part 1 policy questions (knowledge base only); Part 2 cases live in test_agent_routing_evals.py.
+PART1 = ["cancel_12h", "medicaid_georgia", "unlisted_insurer", "first_appointment",
+         "referral_escalation", "off_topic", "empty_question"]
+ANSWERED = [cid for cid in PART1 if TRACES[cid]["status"] == "answered"]
 
 
 def nodes(case_id: str) -> list[str]:
@@ -36,14 +39,15 @@ def retrieved(case_id: str) -> list[dict]:
 @pytest.mark.parametrize("case_id", ANSWERED)
 def test_retrieve_runs_once_and_before_generation(case_id):
     route = nodes(case_id)
-    assert route == ["receive_question", "retrieve", "generate_answer"]
+    assert route == ["receive_question", "route_question", "retrieve", "generate_answer"]
     assert route.count("retrieve") == 1  # query() is never re-wrapped in a node
+    assert TRACES[case_id]["sources_used"] == "knowledge_base"
 
 
 def test_off_topic_question_routes_to_no_context_and_skips_generation():
     trace = TRACES["off_topic"]
     assert trace["status"] == "no_context"
-    assert nodes("off_topic") == ["receive_question", "retrieve", "no_context_answer"]
+    assert nodes("off_topic") == ["receive_question", "route_question", "retrieve", "no_context_answer"]
     assert retrieved("off_topic") == []  # nothing cleared min_score
     assert "don't have information" in trace["answer"]
 
@@ -53,7 +57,7 @@ def test_empty_question_is_rejected_before_any_retrieval():
     assert TRACES["empty_question"]["answer"] == "Please write a question."
 
 
-@pytest.mark.parametrize("case_id", list(TRACES))
+@pytest.mark.parametrize("case_id", list(TRACES))  # all recorded runs, Part 1 and Part 2
 def test_every_run_left_checkpoints_and_finished(case_id):
     trace = TRACES[case_id]
     checkpoints = trace["checkpoints"]

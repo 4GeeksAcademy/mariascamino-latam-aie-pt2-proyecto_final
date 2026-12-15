@@ -1,5 +1,9 @@
 # HealthCore coordinator agent — LangGraph (Part 1)
 
+> **Part 2** added a router and two live tools (incident and inventory managers): see
+> [tools-design.md](tools-design.md). The graph below is the Part 1 version; the current
+> one has `route_question`, `lookup_ticket`, `lookup_inventory` and `tool_fallback_answer`.
+
 The RAG assistant from Milestone 7 (`retrieve()` + `generate_answer()`) now runs as
 an explicit LangGraph state machine. The behaviour is the same and so is the code
 (nodes call the existing functions in `data/pipelines/rag.py`), but every decision is
