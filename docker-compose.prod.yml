@@ -45,6 +45,8 @@ services:
       # RAG (Milestone 7)
       REPO_ROOT: /repo
       QDRANT_URL: http://qdrant:6333
+      # LangGraph agent (Part 1): checkpoints + traces live in a named volume.
+      AGENT_STATE_DIR: /agent_state
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
@@ -53,6 +55,8 @@ services:
       # RAG pipeline code + knowledge-base documents (read-only).
       - ./data:/repo/data:ro
       - ./docs:/repo/docs:ro
+      - ./services/agent:/repo/services/agent:ro
+      - agent_state:/agent_state
     depends_on:
       - qdrant
     networks:
@@ -75,3 +79,4 @@ networks:
 volumes:
   api_data:
   qdrant_data:
+  agent_state:

@@ -60,6 +60,8 @@ services:
       # RAG (Milestone 7): the knowledge router imports data/pipelines/rag.py from /repo.
       REPO_ROOT: /repo
       QDRANT_URL: ${QDRANT_URL_DOCKER:-http://qdrant:6333}
+      # LangGraph agent (Part 1): checkpoints + traces live in a named volume.
+      AGENT_STATE_DIR: /agent_state
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
@@ -68,6 +70,8 @@ services:
       # RAG pipeline code + knowledge-base documents (read-only).
       - ./data:/repo/data:ro
       - ./docs:/repo/docs:ro
+      - ./services/agent:/repo/services/agent:ro
+      - agent_state:/agent_state
     depends_on:
       redis:
         condition: service_healthy
@@ -132,3 +136,4 @@ volumes:
   website_next:
   backoffice_next:
   qdrant_data:
+  agent_state:

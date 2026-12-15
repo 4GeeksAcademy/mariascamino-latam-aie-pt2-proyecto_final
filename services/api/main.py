@@ -14,6 +14,7 @@ from database import init_db
 from schemas import HealthResponse
 from routers.inventory import router as inventory_router
 from routers.knowledge import router as knowledge_router
+from routers.agent import router as agent_router
 from routers.reporting import router as reporting_router
 from routers.telemetry import router as telemetry_router
 from routers.telemetry_report import router as telemetry_report_router
@@ -163,6 +164,7 @@ app.include_router(reporting_router)
 app.include_router(telemetry_router)
 app.include_router(telemetry_report_router)
 app.include_router(knowledge_router)
+app.include_router(agent_router)
 
 
 @app.get("/", response_model=HealthResponse)

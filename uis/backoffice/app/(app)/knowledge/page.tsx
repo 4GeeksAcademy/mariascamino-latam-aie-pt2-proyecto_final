@@ -5,7 +5,7 @@
  *
  * A coordinator types a question about insurance, appointments, referrals or
  * new-patient paperwork and gets an answer generated from the HealthCore
- * knowledge base. Data source: POST /knowledge/query (lib/knowledge.ts).
+ * knowledge base. Data source: POST /agent/query, the LangGraph agent (lib/knowledge.ts).
  *
  * States: idle -> loading (button disabled) -> answer | error.
  * An error is always shown as an error card, never as an empty answer.

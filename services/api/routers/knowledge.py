@@ -53,7 +53,7 @@ class KnowledgeQueryResponse(BaseModel):
 async def knowledge_query(body: KnowledgeQueryRequest) -> KnowledgeQueryResponse:
     question = body.question.strip()
     if len(question) < 3:
-        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Please write a question.")
+        raise HTTPException(422, "Please write a question.")
     try:
         # query() makes blocking network calls (embeddings, Qdrant, LLM).
         answer = await run_in_threadpool(query, question)

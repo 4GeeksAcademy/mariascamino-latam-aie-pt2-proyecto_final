@@ -22,6 +22,8 @@ os.environ["SENDGRID_API_KEY"] = ""
 os.environ["SENDGRID_FROM_EMAIL"] = ""
 # Inventory (SQLModel) runs on a throw-away SQLite file, never on Supabase.
 os.environ["DATABASE_URL"] = f"sqlite:///{Path(_TMP_DIR.name) / 'test_inventory.db'}"
+# Agent checkpoints and traces go to the throw-away folder too.
+os.environ["AGENT_STATE_DIR"] = str(Path(_TMP_DIR.name) / "agent_state")
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
