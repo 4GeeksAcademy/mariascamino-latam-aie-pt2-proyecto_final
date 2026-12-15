@@ -62,6 +62,9 @@ services:
       QDRANT_URL: ${QDRANT_URL_DOCKER:-http://qdrant:6333}
       # LangGraph agent (Part 1): checkpoints + traces live in a named volume.
       AGENT_STATE_DIR: /agent_state
+      # Part 2 tools call the incident/inventory endpoints of this same API container.
+      AGENT_INTERNAL_API_URL: http://127.0.0.1:8000
+      TOOL_TIMEOUT_SECONDS: "4.0"
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
@@ -71,6 +74,8 @@ services:
       - ./data:/repo/data:ro
       - ./docs:/repo/docs:ro
       - ./services/agent:/repo/services/agent:ro
+      # Shared incident rules: the router validates incident filters against them.
+      - ./packages/shared:/repo/packages/shared:ro
       - agent_state:/agent_state
     depends_on:
       redis:

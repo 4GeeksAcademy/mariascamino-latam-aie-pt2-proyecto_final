@@ -258,7 +258,10 @@ def embed(text: str) -> list[float]:
     clean = " ".join(text.split())
     if not clean:
         raise ValueError("Cannot embed an empty text.")
-    response = get_llm_client().embeddings.create(model=EMBEDDING_MODEL, input=clean)
+    # Embeddings normally answer in ~0.3 s: a tighter limit than generation's
+    # (an agent trace showed one embeddings call stuck for 30 s before its retry).
+    client = get_llm_client().with_options(timeout=float(os.getenv("EMBED_TIMEOUT_SECONDS", "10")))
+    response = client.embeddings.create(model=EMBEDDING_MODEL, input=clean)
     return list(response.data[0].embedding)
 
 
