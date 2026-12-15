@@ -42,11 +42,29 @@ services:
       CORS_ORIGINS: ${CORS_ORIGINS:-}
       UVICORN_RELOAD: "false"
       DB_PATH: /data/db.json
+      # RAG (Milestone 7)
+      REPO_ROOT: /repo
+      QDRANT_URL: http://qdrant:6333
     ports:
       - "${API_PORT:-8000}:8000"
     volumes:
       # Persist the TinyDB database across deploys.
       - api_data:/data
+      # RAG pipeline code + knowledge-base documents (read-only).
+      - ./data:/repo/data:ro
+      - ./docs:/repo/docs:ro
+    depends_on:
+      - qdrant
+    networks:
+      - healthcore-net
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.3
+    container_name: healthcore-qdrant
+    restart: unless-stopped
+    # Not published to the internet: only the API reaches it on the Docker network.
+    volumes:
+      - qdrant_data:/qdrant/storage
     networks:
       - healthcore-net
 
@@ -56,3 +74,4 @@ networks:
 
 volumes:
   api_data:
+  qdrant_data:

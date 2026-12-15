@@ -39,6 +39,9 @@ export default function Nav() {
           <Link href="/analytics" className="text-sm text-slate-600 hover:text-slate-900">
             Analítica
           </Link>
+          <Link href="/knowledge" className="text-sm text-slate-600 hover:text-slate-900">
+            Asistente
+          </Link>
           <Link href="/account/profile" className="text-sm text-slate-600 hover:text-slate-900">
             Mi perfil
           </Link>
