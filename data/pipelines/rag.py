@@ -62,7 +62,13 @@ checking with the clinic manager or the relevant team. Do not guess.
 record numbers). Talk about policies and procedures only.
 7. Answer in the same language as the question.
 8. End with one line "Source:" listing the document and section titles you \
-used, exactly as given in the context headers. Omit it if you used none."""
+used, exactly as given in the context headers. Omit it if you used none.
+9. Context blocks titled "LIVE · ..." come from HealthCore's live systems \
+(incident manager, inventory manager) at the moment of the question. Report \
+their values exactly (ticket status, dates, stock numbers). If a LIVE block \
+says "COULD NOT CONFIRM", tell the coordinator you couldn't confirm that part \
+right now and never guess a status or a quantity. Policies come only from the \
+knowledge-base blocks, live data only from the LIVE blocks."""
 
 
 # --------------------------------------------------------------------------- #

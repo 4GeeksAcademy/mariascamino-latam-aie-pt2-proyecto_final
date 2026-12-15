@@ -1,4 +1,4 @@
-"""HealthCore coordinator agent as a LangGraph state machine (Part 1).
+"""HealthCore coordinator agent as a LangGraph state machine (Parts 1 + 2).
 
     START
       │
@@ -6,21 +6,27 @@
     receive_question ──invalid──▶ reject_question ──▶ END
       │ valid
       ▼
-    retrieve ──no_context──▶ no_context_answer ──▶ END
-      │ has_context
-      ▼
-    generate_answer ──▶ END
+    route_question                       (decides the sources from the question)
+      │ next_step
+      ├──▶ lookup_ticket     ──next_step──┐   live incident manager (tool)
+      ├──▶ lookup_inventory  ──next_step──┤   live inventory manager (tool)
+      ├──▶ retrieve          ──next_step──┤   RAG knowledge base
+      │                                   ▼
+      ├──▶ generate_answer ──▶ END          something usable was found
+      ├──▶ tool_fallback_answer ──▶ END     a tool failed / ticket not found, nothing else to say
+      └──▶ no_context_answer ──▶ END        nothing above the RAG threshold
 
-- ``build_graph()``   wires nodes + conditional edges and compiles. Compilation
-  happens once, when the API starts (``get_agent()``), never per request, and it
-  fails with ``GraphStructureError`` if any node is unreachable from START or
-  can't reach END (LangGraph alone only catches edges to unknown nodes or a
-  missing entry point).
-- Checkpointing: every super-step (each node transition) is saved by the
-  checkpointer under ``thread_id = run_id``. ``get_checkpoints()`` lists them
-  and ``resume_run()`` continues a failed run from its last checkpoint.
+``next_step`` runs the planned sources in a fixed order (tickets, stock, knowledge
+base), skipping the ones the plan doesn't need, then picks the answer node.
+
+- ``build_graph()`` wires and compiles once, at API startup; it fails with
+  ``GraphStructureError`` if any node is unreachable from START or can't reach END.
+- Checkpointing: every super-step is saved under ``thread_id = run_id``;
+  ``get_checkpoints()`` lists them and ``resume_run()`` continues a failed run.
 - Tracing: ``run_agent()`` streams node updates and stores one trace per run
-  in ``TraceStore`` (see tracing.py).
+  (tracing.py), including which sources were used and in what order.
+- Credentials: the coordinator's token goes in the runtime context
+  (``AgentContext``), never in the state or the checkpoints.
 """
 from __future__ import annotations
 
@@ -36,7 +42,11 @@ from pathlib import Path
 from langgraph.graph import END, START, StateGraph
 
 from . import nodes
-from .state import AgentState
+from .nodes import (  # noqa: F401  (re-exported: node names used by tests and traces)
+    GENERATE, LOOKUP_INVENTORY, LOOKUP_TICKET, NO_CONTEXT, RECEIVE, REJECT, RETRIEVE, ROUTE,
+    TOOL_FALLBACK,
+)
+from .state import AgentContext, AgentState
 from .tracing import TraceStore, now_iso, summarize_output
 
 logger = logging.getLogger(__name__)
@@ -44,12 +54,15 @@ logger = logging.getLogger(__name__)
 REPO_ROOT = Path(os.getenv("REPO_ROOT") or Path(__file__).resolve().parents[2])
 STATE_DIR = Path(os.getenv("AGENT_STATE_DIR") or REPO_ROOT / ".agent_state")
 
-# Node names (they are what shows up in traces and checkpoints).
-RECEIVE = "receive_question"
-REJECT = "reject_question"
-RETRIEVE = "retrieve"
-GENERATE = "generate_answer"
-NO_CONTEXT = "no_context_answer"
+# Where next_step may go from each node: the sources that come later in the fixed
+# order (tickets -> stock -> knowledge base), or an answer node.
+_ANSWERS = [GENERATE, TOOL_FALLBACK, NO_CONTEXT]
+NEXT_FROM = {
+    ROUTE: [LOOKUP_TICKET, LOOKUP_INVENTORY, RETRIEVE, *_ANSWERS],
+    LOOKUP_TICKET: [LOOKUP_INVENTORY, RETRIEVE, *_ANSWERS],
+    LOOKUP_INVENTORY: [RETRIEVE, *_ANSWERS],
+    RETRIEVE: _ANSWERS,
+}
 
 
 class GraphStructureError(ValueError):
@@ -69,7 +82,7 @@ class AgentRunError(RuntimeError):
 @dataclass(frozen=True)
 class AgentResult:
     run_id: str
-    status: str  # answered | no_context | rejected
+    status: str  # answered | no_context | tool_fallback | rejected
     answer: str
 
 
@@ -79,18 +92,23 @@ class AgentResult:
 def _wire(graph: StateGraph) -> StateGraph:
     graph.add_node(RECEIVE, nodes.receive_question)
     graph.add_node(REJECT, nodes.reject_question)
+    graph.add_node(ROUTE, nodes.route_question)
+    graph.add_node(LOOKUP_TICKET, nodes.lookup_ticket)
+    graph.add_node(LOOKUP_INVENTORY, nodes.lookup_stock)
     graph.add_node(RETRIEVE, nodes.retrieve_context)
     graph.add_node(GENERATE, nodes.generate_response)
     graph.add_node(NO_CONTEXT, nodes.answer_no_context)
+    graph.add_node(TOOL_FALLBACK, nodes.tool_fallback_answer)
 
     graph.add_edge(START, RECEIVE)
     graph.add_conditional_edges(RECEIVE, nodes.route_after_receive,
-                                {"valid": RETRIEVE, "invalid": REJECT})
-    graph.add_conditional_edges(RETRIEVE, nodes.route_after_retrieve,
-                                {"has_context": GENERATE, "no_context": NO_CONTEXT})
-    graph.add_edge(GENERATE, END)
-    graph.add_edge(NO_CONTEXT, END)
-    graph.add_edge(REJECT, END)
+                                {"valid": ROUTE, "invalid": REJECT})
+    # After routing and after each source, next_step picks the next planned source
+    # or, once all are done, the answer node.
+    for source, targets in NEXT_FROM.items():
+        graph.add_conditional_edges(source, nodes.next_step, {t: t for t in targets})
+    for terminal in (GENERATE, NO_CONTEXT, TOOL_FALLBACK, REJECT):
+        graph.add_edge(terminal, END)
     return graph
 
 
@@ -127,7 +145,7 @@ def validate_structure(compiled) -> None:
 
 def build_graph(checkpointer=None, *, wire=_wire):
     """Wire and compile the graph. Raises at build time on structural errors."""
-    graph = wire(StateGraph(AgentState))
+    graph = wire(StateGraph(AgentState, context_schema=AgentContext))
     compiled = graph.compile(checkpointer=checkpointer)  # LangGraph's own checks
     validate_structure(compiled)                          # + reachability checks
     return compiled
@@ -178,17 +196,25 @@ def _status(route: list[str]) -> str:
         return "rejected"
     if NO_CONTEXT in route:
         return "no_context"
+    if TOOL_FALLBACK in route:
+        return "tool_fallback"
     return "answered"
 
 
+def sources_used(route: list[str]) -> list[str]:
+    """Data sources the run actually read, in order (knowledge_base / incident_manager / ...)."""
+    return [nodes.NODE_SOURCE[n] for n in route if n in nodes.NODE_SOURCE]
+
+
 def _execute(run_id: str, graph_input, agent, store: TraceStore, question: str,
-             prior_steps: list[dict] | None = None) -> AgentResult:
+             prior_steps: list[dict] | None = None, auth_token: str | None = None) -> AgentResult:
+    context = AgentContext(auth_token=auth_token or os.getenv("AGENT_API_TOKEN") or None)
     steps = list(prior_steps or [])
     started = time.perf_counter()
     last = started
     final: dict = {}
     try:
-        for update in agent.stream(graph_input, _config(run_id), stream_mode="updates"):
+        for update in agent.stream(graph_input, _config(run_id), context=context, stream_mode="updates"):
             for node_name, output in update.items():
                 now = time.perf_counter()
                 steps.append({
@@ -205,6 +231,7 @@ def _execute(run_id: str, graph_input, agent, store: TraceStore, question: str,
         store.save({
             "run_id": run_id, "created_at": now_iso(), "question": question,
             "status": "error", "route": " > ".join(s["node"] for s in steps),
+            "sources_used": " > ".join(sources_used([s["node"] for s in steps])),
             "answer": None, "error": f"{type(exc).__name__}: {exc}"[:500],
             "failed_node": failed_node,
             "duration_ms": round((time.perf_counter() - started) * 1000, 1),
@@ -219,6 +246,7 @@ def _execute(run_id: str, graph_input, agent, store: TraceStore, question: str,
     store.save({
         "run_id": run_id, "created_at": now_iso(), "question": question,
         "status": result.status, "route": " > ".join(route), "answer": result.answer,
+        "sources_used": " > ".join(sources_used(route)),
         "error": state.get("error"), "failed_node": None,
         "duration_ms": round((time.perf_counter() - started) * 1000, 1),
         "steps": steps, "checkpoints": get_checkpoints(run_id, agent),
@@ -227,14 +255,19 @@ def _execute(run_id: str, graph_input, agent, store: TraceStore, question: str,
 
 
 def run_agent(question: str, *, agent=None, store: TraceStore | None = None,
-              run_id: str | None = None) -> AgentResult:
-    """Run the graph once for ``question`` and store its trace."""
+              run_id: str | None = None, auth_token: str | None = None) -> AgentResult:
+    """Run the graph once for ``question`` and store its trace.
+
+    ``auth_token``: the coordinator's JWT, forwarded to the live services by the
+    tool nodes (falls back to ``AGENT_API_TOKEN`` for scripts). Never stored.
+    """
     run_id = run_id or uuid.uuid4().hex
     return _execute(run_id, {"question": question}, agent or get_agent(),
-                    store or get_trace_store(), question)
+                    store or get_trace_store(), question, auth_token=auth_token)
 
 
-def resume_run(run_id: str, *, agent=None, store: TraceStore | None = None) -> AgentResult:
+def resume_run(run_id: str, *, agent=None, store: TraceStore | None = None,
+               auth_token: str | None = None) -> AgentResult:
     """Continue a failed run from its last checkpoint (finished nodes don't re-run)."""
     agent = agent or get_agent()
     store = store or get_trace_store()
@@ -242,4 +275,4 @@ def resume_run(run_id: str, *, agent=None, store: TraceStore | None = None) -> A
     if previous is None or not agent.get_state(_config(run_id)).next:
         raise ValueError(f"Run {run_id} has nothing to resume.")
     return _execute(run_id, None, agent, store, previous["question"],
-                    prior_steps=previous["steps"])
+                    prior_steps=previous["steps"], auth_token=auth_token)

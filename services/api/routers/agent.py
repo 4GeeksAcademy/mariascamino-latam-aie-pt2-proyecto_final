@@ -2,11 +2,14 @@
 routers/agent.py — HealthCore coordinator agent (LangGraph, Part 1).
 
   POST /agent/query            { "question": "..." } -> { "answer": "...", "run_id": "..." }
-  GET  /agent/runs             latest run traces            (admins only)
+  GET  /agent/runs             latest run traces            (admins only; ?status=, ?source=)
   GET  /agent/runs/{run_id}    one run's trace + checkpoints (admins only)
 
 No business logic here: the router only invokes the compiled graph from
-services/agent/graph.py. The graph is compiled when this module is imported
+services/agent/graph.py, forwarding the caller's own bearer token so the
+agent's tools read the incident/inventory services with that user's access
+(the token is passed as runtime context: never stored in state, checkpoints
+or traces). The graph is compiled when this module is imported
 (API startup), so a structural error stops the API from starting instead of
 failing on a request. It coexists with POST /knowledge/query (plain RAG).
 """
@@ -16,7 +19,7 @@ import os
 import sys
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
@@ -57,10 +60,15 @@ def _require_admin(user: dict = Depends(get_current_user)) -> dict:
     return user
 
 
+def _bearer(request: Request) -> str | None:
+    header = request.headers.get("authorization", "")
+    return header[7:].strip() if header.lower().startswith("bearer ") else None
+
+
 @router.post("/query", response_model=AgentQueryResponse)
-async def agent_query(body: AgentQueryRequest) -> AgentQueryResponse:
+async def agent_query(body: AgentQueryRequest, request: Request) -> AgentQueryResponse:
     try:
-        result = await run_in_threadpool(run_agent, body.question)
+        result = await run_in_threadpool(run_agent, body.question, auth_token=_bearer(request))
     except AgentRunError as exc:
         # Full error + failed node are in the server log and in the run's trace.
         raise HTTPException(
@@ -74,8 +82,12 @@ async def agent_query(body: AgentQueryRequest) -> AgentQueryResponse:
 
 
 @router.get("/runs", dependencies=[Depends(_require_admin)])
-def list_runs(limit: int = Query(20, ge=1, le=200), status_filter: str | None = Query(None, alias="status")):
-    return get_trace_store().list_runs(limit=limit, status=status_filter)
+def list_runs(
+    limit: int = Query(20, ge=1, le=200),
+    status_filter: str | None = Query(None, alias="status"),
+    source: str | None = Query(None, pattern="^(knowledge_base|incident_manager|inventory_manager)$"),
+):
+    return get_trace_store().list_runs(limit=limit, status=status_filter, source=source)
 
 
 @router.get("/runs/{run_id}", dependencies=[Depends(_require_admin)])
