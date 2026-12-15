@@ -43,3 +43,6 @@ uis/backoffice/coverage/
 .venv/
 __pycache__/
 .pytest_cache/
+
+# LangGraph agent checkpoints and traces (local runs)
+.agent_state/
