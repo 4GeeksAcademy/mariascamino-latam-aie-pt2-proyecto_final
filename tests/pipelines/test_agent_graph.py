@@ -9,6 +9,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 import data.pipelines.rag as rag
 from services.agent import graph as G
 from services.agent import nodes
+from services.agent.router import RoutePlan
 from services.agent.state import AgentState
 from services.agent.tracing import TraceStore
 
@@ -30,6 +31,8 @@ def calls(monkeypatch):
 
     monkeypatch.setattr(rag, "retrieve", retrieve)
     monkeypatch.setattr(rag, "generate_answer", generate_answer)
+    # Part 1 questions are policy questions: the router sends them to the knowledge base.
+    monkeypatch.setattr(nodes, "plan_route", lambda q: RoutePlan(use_knowledge_base=True))
     return seen
 
 
@@ -48,7 +51,8 @@ def store():
 # --------------------------------------------------------------------------- #
 def test_graph_compiles_with_the_expected_nodes(agent):
     assert set(agent.get_graph().nodes) == {
-        "__start__", "__end__", G.RECEIVE, G.REJECT, G.RETRIEVE, G.GENERATE, G.NO_CONTEXT}
+        "__start__", "__end__", G.RECEIVE, G.REJECT, G.ROUTE, G.LOOKUP_TICKET, G.LOOKUP_INVENTORY,
+        G.RETRIEVE, G.GENERATE, G.NO_CONTEXT, G.TOOL_FALLBACK}
 
 
 def test_compilation_fails_on_a_disconnected_node():
@@ -72,7 +76,9 @@ def test_compilation_fails_on_an_edge_to_a_missing_node():
 
 
 def test_state_is_minimal_and_has_no_history():
-    assert set(AgentState.__annotations__) == {"question", "context", "answer", "error"}
+    assert set(AgentState.__annotations__) == {
+        "question", "plan", "ticket_result", "inventory_result", "context", "answer", "error"}
+    assert not {"messages", "history"} & set(AgentState.__annotations__)
 
 
 # --------------------------------------------------------------------------- #
@@ -82,7 +88,7 @@ def test_question_with_context_goes_receive_retrieve_generate(agent, store, call
     result = G.run_agent("Cancel 12h before?", agent=agent, store=store)
 
     assert result.status == "answered"
-    assert store.get(result.run_id)["route"] == "receive_question > retrieve > generate_answer"
+    assert store.get(result.run_id)["route"] == "receive_question > route_question > retrieve > generate_answer"
 
 
 def test_generation_reuses_the_retrieved_context(agent, store, calls):
@@ -122,8 +128,8 @@ def test_every_transition_is_checkpointed(agent, store, calls):
 
     checkpoints = G.get_checkpoints(result.run_id, agent)
     assert [c["next"] for c in checkpoints] == [
-        ["__start__"], [G.RECEIVE], [G.RETRIEVE], [G.GENERATE], []]
-    assert "context" in checkpoints[3]["state_keys"]  # state after retrieve, before generate
+        ["__start__"], [G.RECEIVE], [G.ROUTE], [G.RETRIEVE], [G.GENERATE], []]
+    assert "context" in checkpoints[4]["state_keys"]  # state after retrieve, before generate
 
 
 def test_failed_run_can_be_resumed_without_retrieving_again(agent, store, monkeypatch):
@@ -138,6 +144,7 @@ def test_failed_run_can_be_resumed_without_retrieving_again(agent, store, monkey
         return "Recovered answer"
 
     monkeypatch.setattr(rag, "generate_answer", flaky_generate)
+    monkeypatch.setattr(nodes, "plan_route", lambda q: RoutePlan(use_knowledge_base=True))
 
     with pytest.raises(G.AgentRunError) as err:
         G.run_agent("Cancel fee?", agent=agent, store=store, run_id="run-1")
@@ -148,7 +155,7 @@ def test_failed_run_can_be_resumed_without_retrieving_again(agent, store, monkey
 
     assert result.answer == "Recovered answer"
     assert len(retrieved) == 1  # retrieve's checkpoint was reused
-    assert store.get("run-1")["route"] == "receive_question > retrieve > generate_answer"
+    assert store.get("run-1")["route"] == "receive_question > route_question > retrieve > generate_answer"
 
 
 # --------------------------------------------------------------------------- #
@@ -158,9 +165,10 @@ def test_trace_is_stored_and_queryable_after_the_run(agent, store, calls):
     result = G.run_agent("Cancel 12h before?", agent=agent, store=store)
 
     trace = store.get(result.run_id)
-    assert [s["node"] for s in trace["steps"]] == [G.RECEIVE, G.RETRIEVE, G.GENERATE]
-    assert [s["order"] for s in trace["steps"]] == [1, 2, 3]
-    retrieved = trace["steps"][1]["output"]["retrieved"]
+    assert [s["node"] for s in trace["steps"]] == [G.RECEIVE, G.ROUTE, G.RETRIEVE, G.GENERATE]
+    assert [s["order"] for s in trace["steps"]] == [1, 2, 3, 4]
+    assert trace["sources_used"] == "knowledge_base"
+    retrieved = trace["steps"][2]["output"]["retrieved"]
     assert retrieved == [{"source_document": "appointment-policy", "section": "Cancellation policy",
                           "chunk_index": 1, "score": 0.63}]
     assert "text" not in retrieved[0]  # chunk text is not copied into traces
@@ -181,4 +189,4 @@ def test_sqlite_checkpointer_persists_runs(tmp_path, store, calls):
     result = G.run_agent("Cancel 12h before?", agent=agent, store=store)
 
     fresh = G.build_graph(G.make_sqlite_checkpointer(tmp_path / "checkpoints.sqlite"))
-    assert len(G.get_checkpoints(result.run_id, fresh)) == 5
+    assert len(G.get_checkpoints(result.run_id, fresh)) == 6

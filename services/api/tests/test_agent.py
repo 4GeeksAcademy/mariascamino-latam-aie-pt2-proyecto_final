@@ -3,6 +3,8 @@
 import pytest
 
 import data.pipelines.rag as rag
+from services.agent import nodes
+from services.agent.router import RoutePlan
 
 CHUNK = {"source_document": "appointment-policy", "section": "Cancellation policy",
          "chunk_index": 1, "text": "50 USD", "score": 0.63}
@@ -22,6 +24,7 @@ def fake_rag(monkeypatch):
 
     monkeypatch.setattr(rag, "retrieve", retrieve)
     monkeypatch.setattr(rag, "generate_answer", generate_answer)
+    monkeypatch.setattr(nodes, "plan_route", lambda q: RoutePlan(use_knowledge_base=True))
     return calls
 
 
@@ -53,6 +56,7 @@ def test_empty_question_is_rejected_by_the_graph(client, user, auth_headers, fak
 
 
 def test_node_failure_is_a_clean_503(client, user, auth_headers, monkeypatch):
+    monkeypatch.setattr(nodes, "plan_route", lambda q: RoutePlan(use_knowledge_base=True))
     monkeypatch.setattr(rag, "retrieve", lambda q, **k: [CHUNK])
 
     def boom(q, c):
@@ -73,8 +77,9 @@ def test_admin_can_read_the_trace_of_a_run(client, user, admin, auth_headers, fa
 
     trace = client.get(f"/agent/runs/{run_id}", headers=auth_headers(admin)).json()
 
-    assert trace["route"] == "receive_question > retrieve > generate_answer"
-    assert trace["steps"][1]["output"]["retrieved"][0]["section"] == "Cancellation policy"
+    assert trace["route"] == "receive_question > route_question > retrieve > generate_answer"
+    assert trace["sources_used"] == "knowledge_base"
+    assert trace["steps"][2]["output"]["retrieved"][0]["section"] == "Cancellation policy"
     assert len(trace["checkpoints"]) >= 4
 
 
@@ -84,3 +89,28 @@ def test_traces_are_admin_only(client, user, auth_headers):
 
 def test_requires_login(client):
     assert client.post("/agent/query", json={"question": "hello there"}).status_code == 401
+
+
+def test_the_callers_token_reaches_the_tools_but_not_the_trace(client, user, admin, auth_headers, monkeypatch):
+    """The ticket tool gets the coordinator's own JWT; it's never written to the trace."""
+    from services.agent.tools import contracts, incidents  # noqa: F401
+    seen = {}
+
+    def fake_lookup(query, *, auth_token=None):
+        seen["token"] = auth_token
+        return contracts.TicketLookupOutput(status="not_found", request="GET /api/incidents/999")
+
+    monkeypatch.setattr(nodes, "lookup_tickets", fake_lookup)
+    monkeypatch.setattr(nodes, "plan_route", lambda q: RoutePlan(
+        ticket=contracts.TicketLookupInput(ticket_id=999)))
+    headers = auth_headers(user)
+
+    res = client.post("/agent/query", json={"question": "Status of ticket 999?"}, headers=headers)
+
+    assert res.status_code == 200
+    assert "couldn't find ticket #999" in res.json()["answer"]
+    token = headers["Authorization"].split()[1]
+    assert seen["token"] == token
+    trace = client.get(f"/agent/runs/{res.json()['run_id']}", headers=auth_headers(admin)).json()
+    assert token not in str(trace)
+    assert trace["status"] == "tool_fallback"
